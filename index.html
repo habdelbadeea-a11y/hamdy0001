@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1.0">
+  <title>حاسبة السعرات</title>
+
+  <!-- Theme color for iOS status bar / Android chrome -->
+  <meta name="theme-color" content="#1F3A5F">
+
+  <!-- iOS PWA (Add to Home Screen) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="السعرات">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEgklEQVR42u2dwXHbMBBFZYz78FU1uAUV4SpShepJLyknh8xkMhOTokQs9v/d9662SGDxsAuQlPj28fl1AfiOQQgAOQA5ADkAOQA5ADkAOQA5ADkAOQCQA5ADkAOQA5ADkAOQA5ADkAOQAwA5ADkAOSCA957d/vnj17Mfud2v3aL01uQbby/YgCuV5ZguRDdRqsmxTIgOotSRI12LeorYy/GyE0+N35qzIEeOFtMHKffsyHF2YJYNiVp7mspxZBgSx0C8eZXleBh6kbi7tLOIHPvhlo21abOd5NgJscUU9G2/tBzuWrj3RVeOrWhaXznw6tQgiCvZar/U5V3dzHFSi78f//b/z/y1of2DhEEKMZCjjxkufgxlM273a+1narY6KOLHUDbj0gNZPwZm4IeoHJih7MfADPyQkwMz9P0Y4nHBj3Zl5f+pgBn70UhJHgMz8ENFDsww8oMvUoOGHKQNr+Qxepqh+fyEmh/vOn1OP6xsGrvdr5V3K0Yz1YI18RwpPWGpYVFchkI/QTNu4XJQUHxjO8rrT/IQlYO0YZ08RmHxSR66cpA23JPHKKk8ycN1KwsuRMlBTSlQWRZlDmqKYzyHkciwOOajjOYkDxak4L8gBeR4XPyoKcsqy/RlB5kDkAOQA3TlYMFRadlB5gDkAOQA5AA3ObjfpsDEUQjMHGxVUjYslBVgzQHIAcgByAHIAcgByAGAHIAcgBwQybtmszo8UabfRzIHIAdIycHjHSnlSVQOHuBQYOIoUFbAXI56FcqiR6Jy8NJh5IBOmSP6RwFgvzzNzUBkDjCUo3AScrk5QOaAhXKw7CiTgaQzR0nPjG44U1YgVY6JM949eXiFIkSOiamy9qVS8UANZgxpY7UcJI8CIRrNpyBtlpDjTHRS3scc2vczc31Z321+2cfXj+i3tRf5ZR+ulnrFMFYOkodv2khYkJ4cTi8/ppuxuLPhckxX28WP6JyxYJM/FKJWbzVTo485LwCcXlz+HFNBka1mTC8odV4AuCyj5vqxdXa7gpJWVmaNopofcWZk9ejt4/PLfY12fFT+/c+Jky80YaQUlITMEbTR2Ekh0XNu5xTuZlzKPAm2E7IgRfYPW+NO8tKysmA2HPfgtZM+PH5oXxY7lyCHjh9Hzjv3aEZmpMmxoPOLV/jRjU+pU0JrjrnDebtf1wR0+ol0rvamZY6tKASN6PSIr2xn1vI2U46UWERcuS9pRr4cuRE5KEpiY3K3xPlyaMaFCKgsSLfusmJG3wXpQRsKpxDxLgttZTXvwneeDFr3Vvr4YZEmhcpKkxJj1DWz3yGt+hMMmtKLZo6HKtilEMe+SMtRQxHf9hvI8bCayIbYtNlmchxccIiE26WdpeQ4uCBNDL1484rL8dSeZdkwqLWntRwvbGunD0zu2ZFj/iC9PGBrzoIccpZEwFcTUKSsFjXlSBGl6kMFleUIFaXDg2pd5DjvSsO35jaVA47AKzUAOQA5ADkAOQA5ADkAOQA5ADkAOQCQA5ADkAOQA5ADkAOQA5ADkAOQAwA5ADngBL8BfBaDdlFXkeIAAAAASUVORK5CYII=">
+  <link rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEgklEQVR42u2dwXHbMBBFZYz78FU1uAUV4SpShepJLyknh8xkMhOTokQs9v/d9662SGDxsAuQlPj28fl1AfiOQQgAOQA5ADkAOQA5ADkAOQA5ADkAOQCQA5ADkAOQA5ADkAOQA5ADkAOQAwA5ADkAOSCA957d/vnj17Mfud2v3aL01uQbby/YgCuV5ZguRDdRqsmxTIgOotSRI12LeorYy/GyE0+N35qzIEeOFtMHKffsyHF2YJYNiVp7mspxZBgSx0C8eZXleBh6kbi7tLOIHPvhlo21abOd5NgJscUU9G2/tBzuWrj3RVeOrWhaXznw6tQgiCvZar/U5V3dzHFSi78f//b/z/y1of2DhEEKMZCjjxkufgxlM273a+1narY6KOLHUDbj0gNZPwZm4IeoHJih7MfADPyQkwMz9P0Y4nHBj3Zl5f+pgBn70UhJHgMz8ENFDsww8oMvUoOGHKQNr+Qxepqh+fyEmh/vOn1OP6xsGrvdr5V3K0Yz1YI18RwpPWGpYVFchkI/QTNu4XJQUHxjO8rrT/IQlYO0YZ08RmHxSR66cpA23JPHKKk8ycN1KwsuRMlBTSlQWRZlDmqKYzyHkciwOOajjOYkDxak4L8gBeR4XPyoKcsqy/RlB5kDkAOQA3TlYMFRadlB5gDkAOQA5AA3ObjfpsDEUQjMHGxVUjYslBVgzQHIAcgByAHIAcgByAGAHIAcgBwQybtmszo8UabfRzIHIAdIycHjHSnlSVQOHuBQYOIoUFbAXI56FcqiR6Jy8NJh5IBOmSP6RwFgvzzNzUBkDjCUo3AScrk5QOaAhXKw7CiTgaQzR0nPjG44U1YgVY6JM949eXiFIkSOiamy9qVS8UANZgxpY7UcJI8CIRrNpyBtlpDjTHRS3scc2vczc31Z321+2cfXj+i3tRf5ZR+ulnrFMFYOkodv2khYkJ4cTi8/ppuxuLPhckxX28WP6JyxYJM/FKJWbzVTo485LwCcXlz+HFNBka1mTC8odV4AuCyj5vqxdXa7gpJWVmaNopofcWZk9ejt4/PLfY12fFT+/c+Jky80YaQUlITMEbTR2Ekh0XNu5xTuZlzKPAm2E7IgRfYPW+NO8tKysmA2HPfgtZM+PH5oXxY7lyCHjh9Hzjv3aEZmpMmxoPOLV/jRjU+pU0JrjrnDebtf1wR0+ol0rvamZY6tKASN6PSIr2xn1vI2U46UWERcuS9pRr4cuRE5KEpiY3K3xPlyaMaFCKgsSLfusmJG3wXpQRsKpxDxLgttZTXvwneeDFr3Vvr4YZEmhcpKkxJj1DWz3yGt+hMMmtKLZo6HKtilEMe+SMtRQxHf9hvI8bCayIbYtNlmchxccIiE26WdpeQ4uCBNDL1484rL8dSeZdkwqLWntRwvbGunD0zu2ZFj/iC9PGBrzoIccpZEwFcTUKSsFjXlSBGl6kMFleUIFaXDg2pd5DjvSsO35jaVA47AKzUAOQA5ADkAOQA5ADkAOQA5ADkAOQCQA5ADkAOQA5ADkAOQA5ADkAOQAwA5ADngBL8BfBaDdlFXkeIAAAAASUVORK5CYII=">
+
+  <!-- Manifest (inline as data URL) -->
+  <link rel="manifest" href='data:application/manifest+json,{"name":"حاسبة السعرات والبروتين","short_name":"السعرات","start_url":"./","display":"standalone","orientation":"portrait","background_color":"%23FDFBF3","theme_color":"%231F3A5F","lang":"ar","dir":"rtl","icons":[{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEgklEQVR42u2dwXHbMBBFZYz78FU1uAUV4SpShepJLyknh8xkMhOTokQs9v/d9662SGDxsAuQlPj28fl1AfiOQQgAOQA5ADkAOQA5ADkAOQA5ADkAOQCQA5ADkAOQA5ADkAOQA5ADkAOQAwA5ADkAOSCA957d/vnj17Mfud2v3aL01uQbby/YgCuV5ZguRDdRqsmxTIgOotSRI12LeorYy/GyE0+N35qzIEeOFtMHKffsyHF2YJYNiVp7mspxZBgSx0C8eZXleBh6kbi7tLOIHPvhlo21abOd5NgJscUU9G2/tBzuWrj3RVeOrWhaXznw6tQgiCvZar/U5V3dzHFSi78f//b/z/y1of2DhEEKMZCjjxkufgxlM273a+1narY6KOLHUDbj0gNZPwZm4IeoHJih7MfADPyQkwMz9P0Y4nHBj3Zl5f+pgBn70UhJHgMz8ENFDsww8oMvUoOGHKQNr+Qxepqh+fyEmh/vOn1OP6xsGrvdr5V3K0Yz1YI18RwpPWGpYVFchkI/QTNu4XJQUHxjO8rrT/IQlYO0YZ08RmHxSR66cpA23JPHKKk8ycN1KwsuRMlBTSlQWRZlDmqKYzyHkciwOOajjOYkDxak4L8gBeR4XPyoKcsqy/RlB5kDkAOQA3TlYMFRadlB5gDkAOQA5AA3ObjfpsDEUQjMHGxVUjYslBVgzQHIAcgByAHIAcgByAGAHIAcgBwQybtmszo8UabfRzIHIAdIycHjHSnlSVQOHuBQYOIoUFbAXI56FcqiR6Jy8NJh5IBOmSP6RwFgvzzNzUBkDjCUo3AScrk5QOaAhXKw7CiTgaQzR0nPjG44U1YgVY6JM949eXiFIkSOiamy9qVS8UANZgxpY7UcJI8CIRrNpyBtlpDjTHRS3scc2vczc31Z321+2cfXj+i3tRf5ZR+ulnrFMFYOkodv2khYkJ4cTi8/ppuxuLPhckxX28WP6JyxYJM/FKJWbzVTo485LwCcXlz+HFNBka1mTC8odV4AuCyj5vqxdXa7gpJWVmaNopofcWZk9ejt4/PLfY12fFT+/c+Jky80YaQUlITMEbTR2Ekh0XNu5xTuZlzKPAm2E7IgRfYPW+NO8tKysmA2HPfgtZM+PH5oXxY7lyCHjh9Hzjv3aEZmpMmxoPOLV/jRjU+pU0JrjrnDebtf1wR0+ol0rvamZY6tKASN6PSIr2xn1vI2U46UWERcuS9pRr4cuRE5KEpiY3K3xPlyaMaFCKgsSLfusmJG3wXpQRsKpxDxLgttZTXvwneeDFr3Vvr4YZEmhcpKkxJj1DWz3yGt+hMMmtKLZo6HKtilEMe+SMtRQxHf9hvI8bCayIbYtNlmchxccIiE26WdpeQ4uCBNDL1484rL8dSeZdkwqLWntRwvbGunD0zu2ZFj/iC9PGBrzoIccpZEwFcTUKSsFjXlSBGl6kMFleUIFaXDg2pd5DjvSsO35jaVA47AKzUAOQA5ADkAOQA5ADkAOQA5ADkAOQCQA5ADkAOQA5ADkAOQA5ADkAOQAwA5ADngBL8BfBaDdlFXkeIAAAAASUVORK5CYII=","sizes":"180x180","type":"image/png","purpose":"any maskable"}]}'>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Arabic', 'SF Pro Display', 'Segoe UI', Tahoma, sans-serif;
+      overscroll-behavior-y: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      background: #FDFBF3;
+    }
+    input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+    #root {
+      min-height: 100vh;
+      padding-top: env(safe-area-inset-top);
+    }
+    /* iOS safe area for bottom nav */
+    nav[style*="fixed"] {
+      padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    }
+    #loading {
+      position: fixed; inset: 0;
+      background: #1F3A5F;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #D4AF37; z-index: 9999;
+      gap: 16px;
+    }
+    .spinner {
+      width: 40px; height: 40px;
+      border: 3px solid rgba(212, 175, 55, 0.2);
+      border-top-color: #D4AF37;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <div class="spinner"></div>
+    <div style="font-size: 15px;">جارٍ التحميل...</div>
+  </div>
+
+  <div id="root"></div>
+
+  <!-- Storage compatibility shim: use localStorage when window.storage doesn't exist -->
+  <script>
+    if (typeof window.storage === 'undefined') {
+      window.storage = {
+        get: async (key) => {
+          try {
+            const v = localStorage.getItem(key);
+            return v !== null ? { value: v } : null;
+          } catch (e) { return null; }
+        },
+        set: async (key, value) => {
+          try { localStorage.setItem(key, value); } catch (e) {}
+        }
+      };
+    }
+  </script>
+
+  <!-- Module imports via importmap -->
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@18.2.0",
+      "react-dom": "https://esm.sh/react-dom@18.2.0",
+      "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+      "react/jsx-runtime": "https://esm.sh/react@18.2.0/jsx-runtime",
+      "lucide-react": "https://esm.sh/lucide-react@0.383.0?deps=react@18.2.0",
+      "recharts": "https://esm.sh/recharts@2.12.7?deps=react@18.2.0,react-dom@18.2.0",
+      "xlsx": "https://esm.sh/xlsx@0.18.5"
+    }
+  }
+  </script>
+
+  <!-- Babel Standalone for JSX transformation -->
+  <script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+
+  <!-- App code (JSX, transformed by Babel and executed as module) -->
+  <script type="text/babel" data-type="module" data-presets="react">
+    import { useState, useEffect, useMemo } from "react";
+    import { createRoot } from "react-dom/client";
+    import { Search, Plus, Trash2, X, Target, RefreshCw, Utensils, Bookmark, Calendar, FileSpreadsheet, FileText, TrendingUp, TrendingDown, ClipboardList, ArrowLeft, Check, LayoutDashboard, Scale, Pencil, Minus, ArrowRightLeft } from "lucide-react";
+    import * as XLSX from 'xlsx';
+    import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
+
+const C = {
+  navy:'#1F3A5F', navyDark:'#152841', navyLight:'#2C4E7A',
+  gold:'#D4AF37', goldSoft:'#F5E6A8', goldPale:'#FDF9E8',
+  slate50:'#F8FAFC', slate100:'#F1F5F9', slate200:'#E2E8F0',
+  slate300:'#CBD5E1', slate400:'#94A3B8',
+  slate500:'#64748B', slate700:'#334155', slate900:'#0F172A',
+  green:'#059669', greenSoft:'#D1FAE5',
+  red:'#DC2626', redSoft:'#FEE2E2',
+  bg:'#FDFBF3',
+};
+
+// ============ Food data ============
+const FOODS = {
+  'اللحوم والدواجن (نيء)': [
+    ['صدر دجاج (نيء، بدون جلد)', 23, 0, 3.6, 165, 150],
+    ['فخذ دجاج (نيء، بدون جلد)', 18, 0, 15, 209, 120],
+    ['لحم بقري قليل الدهن (نيء)', 26, 0, 15, 250, 200],
+    ['لحم بقري مفروم (نيء)', 20, 0, 20, 254, 200],
+    ['لحم ضاني (نيء)', 25, 0, 21, 294, 150],
+    ['كبدة بقري (نيء)', 20, 3.9, 4.9, 135, 100],
+    ['ديك رومي صدر (نيء)', 29, 0, 1, 135, 180],
+    ['لحم بتلو (نيء)', 22, 0, 10, 172, 150],
+  ],
+  'اللحوم والدواجن (مطبوخة)': [
+    ['صدر دجاج مشوي', 31, 0, 3.6, 165, 120],
+    ['صدر دجاج مسلوق', 30, 0, 3, 150, 120],
+    ['صدر دجاج بانيه (مقلي)', 25, 15, 15, 297, 150],
+    ['فخذ دجاج مشوي', 26, 0, 15, 232, 100],
+    ['ربع دجاجة مشوي (بالجلد)', 27, 0, 14, 239, 200],
+    ['دجاج مسلوق (متوسط)', 27, 0, 9, 190, 150],
+    ['محمرة دجاج (مصرية)', 27, 0, 14, 240, 150],
+    ['كبدة دجاج مطبوخة', 25, 1, 6, 165, 100],
+    ['كبدة إسكندراني', 22, 5, 12, 210, 150],
+    ['كبدة بقري مطبوخة', 27, 5, 5, 175, 100],
+    ['كفتة مشوية', 22, 3, 18, 260, 100],
+    ['كباب لحم مشوي', 27, 0, 15, 250, 100],
+    ['شاورما لحم', 22, 5, 18, 260, 200],
+    ['شاورما دجاج', 25, 5, 10, 200, 200],
+    ['لحم بقري مشوي (ستيك)', 30, 0, 12, 217, 150],
+    ['لحم بقري مسلوق', 27, 0, 15, 250, 150],
+    ['لحم مفروم مطبوخ', 26, 0, 15, 250, 100],
+    ['لحم ضاني مشوي', 27, 0, 20, 294, 150],
+    ['ديك رومي مشوي', 29, 0, 7, 189, 150],
+    ['سجق مشوي', 18, 3, 22, 290, 100],
+    ['بسطرمة', 38, 1, 10, 240, 30],
+  ],
+  'الأسماك والمأكولات البحرية': [
+    ['سلمون (نيء)', 20, 0, 13, 208, 150],
+    ['سلمون مشوي', 25, 0, 12, 206, 150],
+    ['تونة طازجة', 30, 0, 1, 132, 150],
+    ['تونة معلبة (بالماء)', 25, 0, 1, 116, 160],
+    ['سردين معلب', 25, 0, 11, 208, 120],
+    ['بلطي (نيء)', 20, 0, 2.7, 128, 200],
+    ['بلطي مشوي', 26, 0, 3, 128, 200],
+    ['بلطي مقلي', 22, 15, 15, 270, 200],
+    ['سمك مشوي (عام)', 22, 0, 5, 148, 200],
+    ['سمك مقلي (عام)', 22, 12, 14, 245, 200],
+    ['ماكريل', 19, 0, 14, 205, 150],
+    ['جمبري (نيء)', 24, 0.2, 0.3, 99, 15],
+    ['جمبري مشوي', 24, 0, 1, 105, 100],
+    ['جمبري مقلي', 22, 10, 15, 245, 100],
+    ['كاليماري (نيء)', 15, 3.1, 1.4, 92, 100],
+    ['كاليماري مقلي', 15, 15, 14, 245, 100],
+  ],
+  'البيض ومنتجات الألبان': [
+    ['بيض كامل (نيء)', 13, 1.1, 11, 155, 50],
+    ['بيض مسلوق', 13, 1.1, 11, 155, 50],
+    ['بيض مقلي بالسمنة', 14, 0.8, 15, 196, 60],
+    ['عجة (2 بيضة + سمنة)', 13, 1, 15, 190, 120],
+    ['بياض بيض', 11, 0.7, 0.2, 52, 33],
+    ['صفار بيض', 16, 3.6, 27, 322, 17],
+    ['حليب كامل الدسم', 3.2, 4.8, 3.3, 61, 240],
+    ['حليب قليل الدسم', 3.4, 5, 1, 42, 240],
+    ['حليب خالي الدسم', 3.4, 5, 0.2, 35, 240],
+    ['زبادي عادي', 3.5, 4.7, 3.3, 61, 170],
+    ['زبادي يوناني', 10, 3.6, 0.4, 59, 170],
+    ['جبنة قريش', 11, 3.4, 4.3, 98, 30],
+    ['جبنة رومي', 25, 1.3, 30, 380, 30],
+    ['جبنة موزاريلا', 22, 2.2, 22, 280, 30],
+    ['جبنة فيتا', 14, 4, 21, 264, 30],
+    ['جبنة شيدر', 25, 1.3, 33, 402, 30],
+    ['جبنة كريمي (فيلادلفيا)', 6, 4, 34, 342, 20],
+    ['جبنة بيضاء طرية', 14, 4, 16, 215, 30],
+    ['جبنة حلوم', 21, 2, 25, 316, 40],
+    ['قشطة', 2.1, 3.4, 36, 340, 30],
+    ['زبدة', 0.9, 0.1, 81, 717, 14],
+  ],
+  'البقوليات': [
+    ['فول مدمس (مطبوخ)', 8, 18, 0.4, 111, 200],
+    ['عدس (مطبوخ)', 9, 20, 0.4, 116, 200],
+    ['حمص (مطبوخ)', 9, 27, 2.6, 164, 150],
+    ['فاصوليا بيضاء (مطبوخة)', 9, 25, 0.5, 139, 150],
+    ['لوبيا (مطبوخة)', 8, 21, 0.5, 116, 150],
+    ['ترمس', 16, 10, 2.9, 116, 50],
+    ['فول صويا (مسلوق)', 17, 10, 9, 173, 100],
+  ],
+  'الحبوب والنشويات': [
+    ['أرز أبيض (مطبوخ)', 2.7, 28, 0.3, 130, 150],
+    ['أرز بني (مطبوخ)', 2.6, 23, 0.9, 112, 150],
+    ['أرز بسمتي (مطبوخ)', 3.5, 25, 0.4, 121, 150],
+    ['مكرونة (مطبوخة)', 5, 25, 1.1, 131, 140],
+    ['مكرونة أسمر (مطبوخة)', 5, 23, 1, 124, 140],
+    ['خبز عيش بلدي', 8, 50, 1.5, 250, 130],
+    ['خبز أبيض شامي', 9, 49, 3, 265, 90],
+    ['خبز فينو', 8, 53, 3, 275, 60],
+    ['خبز توست', 9, 49, 4, 270, 25],
+    ['خبز شعير', 9, 47, 1.3, 246, 130],
+    ['شوفان (نيء)', 13, 66, 7, 389, 40],
+    ['كورن فليكس', 7, 84, 0.9, 357, 30],
+    ['موزلي (جرانولا)', 10, 64, 14, 407, 40],
+    ['بطاطس مسلوقة', 2, 20, 0.1, 87, 150],
+    ['بطاطس مقلية (فرايز)', 3, 41, 15, 312, 150],
+    ['بطاطا حلوة', 1.6, 20, 0.1, 86, 150],
+    ['كسكسي (مطبوخ)', 3.8, 23, 0.2, 112, 150],
+    ['برغل (مطبوخ)', 3.1, 19, 0.2, 83, 150],
+    ['طحين قمح', 10, 76, 1, 364, 30],
+    ['رقاق مصري', 9, 70, 4, 360, 20],
+  ],
+  'الخضروات': [
+    ['طماطم', 0.9, 3.9, 0.2, 18, 120],
+    ['خيار', 0.7, 3.6, 0.1, 15, 200],
+    ['جزر', 0.9, 10, 0.2, 41, 60],
+    ['خس', 1.4, 2.9, 0.2, 15, 100],
+    ['سبانخ', 2.9, 3.6, 0.4, 23, 30],
+    ['جرجير', 2.6, 3.7, 0.7, 25, 20],
+    ['بروكلي', 2.8, 7, 0.4, 34, 150],
+    ['قرنبيط', 1.9, 5, 0.3, 25, 100],
+    ['كوسة', 1.2, 3.1, 0.3, 17, 200],
+    ['باذنجان', 1.0, 6, 0.2, 25, 250],
+    ['فلفل رومي', 1.0, 4.6, 0.2, 20, 120],
+    ['بصل', 1.1, 9.3, 0.1, 40, 100],
+    ['ثوم', 6.4, 33, 0.5, 149, 3],
+    ['ملوخية طازجة', 4.6, 12, 0.3, 60, 200],
+    ['بامية', 2.0, 7, 0.2, 33, 100],
+    ['فاصوليا خضراء', 1.8, 7, 0.2, 31, 125],
+    ['بازلاء', 5.4, 14, 0.4, 81, 100],
+    ['ذرة', 3.3, 21, 1.4, 96, 145],
+    ['أفوكادو', 2.0, 8.5, 15, 160, 200],
+    ['فجل', 0.7, 3.4, 0.1, 16, 15],
+    ['كرنب', 1.3, 5.8, 0.1, 25, 100],
+    ['مشروم (فطر)', 3.1, 3.3, 0.3, 22, 100],
+  ],
+  'الفواكه': [
+    ['تفاح', 0.3, 14, 0.2, 52, 180],
+    ['موز', 1.1, 23, 0.3, 89, 120],
+    ['برتقال', 0.9, 12, 0.1, 47, 130],
+    ['يوسفي', 0.8, 13, 0.3, 53, 90],
+    ['مانجو', 0.8, 15, 0.4, 60, 200],
+    ['عنب', 0.7, 18, 0.2, 69, 150],
+    ['فراولة', 0.7, 8, 0.3, 33, 150],
+    ['بطيخ', 0.6, 8, 0.2, 30, 280],
+    ['شمام', 0.8, 8, 0.2, 34, 150],
+    ['تين طازج', 0.8, 19, 0.3, 74, 50],
+    ['خوخ', 0.9, 10, 0.3, 39, 150],
+    ['كمثرى', 0.4, 15, 0.1, 57, 180],
+    ['أناناس', 0.5, 13, 0.1, 50, 150],
+    ['كيوي', 1.1, 15, 0.5, 61, 75],
+    ['رمان', 1.7, 19, 1.2, 83, 280],
+    ['تمر', 2.5, 75, 0.4, 277, 8],
+    ['ليمون', 1.1, 9, 0.3, 29, 60],
+    ['جوافة', 2.6, 14, 1, 68, 100],
+    ['بلح رطب', 1.8, 37, 0.1, 142, 10],
+    ['مشمش', 1.4, 11, 0.4, 48, 35],
+    ['كرز', 1.1, 16, 0.2, 63, 8],
+  ],
+  'المكسرات والبذور': [
+    ['لوز', 21, 22, 50, 579, 30],
+    ['جوز عين الجمل', 15, 14, 65, 654, 30],
+    ['كاجو', 18, 30, 44, 553, 30],
+    ['فستق', 20, 28, 45, 560, 30],
+    ['بندق', 15, 17, 61, 628, 30],
+    ['فول سوداني', 26, 16, 49, 567, 30],
+    ['زبدة فول سوداني', 25, 20, 50, 588, 16],
+    ['بذور شيا', 17, 42, 31, 486, 12],
+    ['بذور كتان', 18, 29, 42, 534, 10],
+    ['سمسم', 18, 23, 50, 573, 9],
+    ['طحينة', 17, 21, 54, 595, 15],
+    ['جوز الهند مبشور', 6.9, 15, 65, 660, 30],
+  ],
+  'اللب والتسالي': [
+    ['لب أبيض مصري (قرع/يقطين)', 30, 11, 49, 574, 30],
+    ['لب سوري (دوار الشمس)', 21, 20, 51, 584, 30],
+    ['لب أسمر (بذور بطيخ أسمر)', 28, 15, 47, 557, 30],
+    ['لب سوداني (فول سوداني محمص)', 26, 16, 49, 567, 30],
+    ['لب سوبر (لب أبيض كبير)', 30, 11, 49, 574, 30],
+    ['لب أبيض بالليمون', 29, 13, 47, 565, 30],
+    ['لب سوري بالملح', 21, 20, 51, 584, 30],
+    ['مكسرات مشكلة محمصة', 15, 18, 55, 607, 30],
+    ['حمص شام (محمص)', 19, 61, 6, 373, 30],
+    ['سوداني مسكر (كراميل)', 15, 50, 25, 470, 30],
+    ['ذرة صفراء مقلية', 8, 60, 20, 443, 30],
+  ],
+  'الصوصات والتغميسات': [
+    ['كاتشب طماطم', 1.0, 27, 0.1, 112, 15],
+    ['خردل عادي (مسترد)', 4.4, 5.8, 4.0, 66, 5],
+    ['خردل ديجون', 4.4, 5, 4, 66, 5],
+    ['مايونيز', 1.0, 0.6, 75, 680, 15],
+    ['مايونيز لايت', 1.0, 8, 28, 290, 15],
+    ['صلصة صويا', 8.1, 4.9, 0.6, 53, 15],
+    ['صلصة باربكيو (BBQ)', 1.0, 40, 0.5, 172, 15],
+    ['صلصة رانش', 1.4, 5.6, 47, 448, 15],
+    ['صلصة سيزر', 1.9, 6.7, 40, 388, 15],
+    ['صلصة ثاوزند آيلاند', 0.8, 15, 34, 375, 15],
+    ['صلصة كوكتيل', 1.0, 27, 1.0, 120, 15],
+    ['صلصة تارتار', 1.4, 12, 32, 341, 15],
+    ['سريراتشا (شيلي حار)', 1.9, 19, 0.9, 93, 5],
+    ['تاباسكو', 1.3, 0.8, 0.8, 12, 5],
+    ['صلصة بيستو', 3.7, 6.4, 45, 445, 15],
+    ['صلصة ألفريدو', 3.0, 7.7, 20, 220, 60],
+    ['صلصة بولونيز', 6.0, 6.0, 7.5, 122, 100],
+    ['صلصة تريياكي', 3.0, 20, 0, 95, 15],
+    ['صلصة طماطم مطبوخة', 1.6, 7.0, 2.9, 63, 60],
+    ['صلصة بشاميل بيضاء', 5.0, 8, 15, 180, 60],
+    ['صلصة هوليندايز', 3.0, 1.3, 32, 300, 15],
+    ['صلصة ورشستر', 0, 19, 0, 78, 5],
+    ['صلصة الفول السوداني (ساتاي)', 8.4, 20, 15, 250, 30],
+    ['صلصة الكاري', 2.0, 10, 10, 140, 30],
+    ['صلصة توم يام', 2.0, 15, 2, 90, 30],
+    ['طرطور', 3.0, 5.0, 22, 240, 30],
+    ['دبس رمان', 0.5, 68, 0, 275, 15],
+    ['خل تفاح', 0, 0.9, 0, 22, 15],
+    ['خل أبيض', 0, 0.1, 0, 20, 15],
+    ['خل بلسمي', 0.5, 17, 0, 88, 15],
+    ['شطة حمراء مصرية', 1.2, 10, 1.5, 60, 5],
+    ['دقة (بهار مصري)', 15, 30, 30, 445, 5],
+    ['جواكامولي', 2.0, 9, 15, 167, 30],
+    ['صلصة صالسا', 1.5, 8, 0.5, 36, 30],
+  ],
+  'الزيوت والدهون والمحليات': [
+    ['زيت زيتون', 0, 0, 100, 884, 14],
+    ['زيت ذرة', 0, 0, 100, 884, 14],
+    ['زيت عباد الشمس', 0, 0, 100, 884, 14],
+    ['سمنة', 0, 0, 100, 900, 14],
+    ['زيتون أخضر', 1.0, 6, 11, 115, 4],
+    ['سكر أبيض', 0, 100, 0, 387, 4],
+    ['عسل نحل', 0.3, 82, 0, 304, 21],
+    ['عسل أسود', 1.4, 75, 0.1, 290, 20],
+    ['مربى', 0.4, 68, 0.1, 275, 20],
+  ],
+  'مكملات وبروتينات مركزة': [
+    ['واي بروتين (سكوب)', 80, 7, 4, 400, 30],
+    ['كازين بروتين', 80, 5, 3, 370, 30],
+    ['توفو', 8, 1.9, 4.8, 76, 100],
+    ['سيتان (بروتين قمح)', 25, 14, 1.9, 370, 100],
+    ['بروتين بار (متوسط)', 30, 40, 10, 380, 60],
+  ],
+  'أطعمة مصرية جاهزة': [
+    ['كشري', 6, 30, 2, 168, 400],
+    ['طعمية (فلافل)', 13, 32, 18, 333, 17],
+    ['محشي ورق عنب', 3, 20, 14, 220, 200],
+    ['محشي كرنب', 3, 18, 10, 180, 200],
+    ['محشي كوسة', 3, 15, 10, 170, 200],
+    ['محشي فلفل', 3, 17, 11, 180, 200],
+    ['بابا غنوج', 3, 7, 11, 130, 100],
+    ['متبل باذنجان', 2, 8, 9, 125, 100],
+    ['بيض بالبسطرمة', 16, 3, 22, 270, 150],
+    ['فول بالزيت', 8, 20, 8, 180, 200],
+    ['ملوخية بالفراخ', 6, 5, 8, 120, 300],
+    ['ورق عنب مع أرز', 3, 25, 9, 190, 200],
+    ['شكشوكة (بيض بطماطم)', 7, 5, 8, 130, 200],
+    ['طاجن بامية باللحمة', 8, 10, 10, 170, 300],
+    ['طاجن بازلاء باللحمة', 9, 12, 10, 180, 300],
+    ['كوارع', 25, 0, 15, 240, 200],
+    ['ممبار', 15, 5, 22, 285, 150],
+    ['رقاق باللحمة', 12, 30, 14, 295, 200],
+    ['مكرونة بشاميل', 9, 25, 12, 250, 250],
+    ['فتة (لحم/فراخ)', 15, 30, 12, 285, 300],
+  ],
+  'الوجبات السريعة والساندويتشات': [
+    ['برجر لحم بسيط', 15, 30, 12, 295, 200],
+    ['برجر بالجبنة (تشيز برجر)', 15, 30, 15, 320, 220],
+    ['بيج ماك', 12, 26, 15, 257, 220],
+    ['كوارتر باوندر بالجبنة', 15, 30, 22, 330, 220],
+    ['برجر فراخ', 20, 35, 15, 345, 200],
+    ['بيتزا مارجريتا (شريحة)', 11, 33, 10, 266, 100],
+    ['بيتزا بيبروني', 12, 30, 14, 296, 100],
+    ['بيتزا أربع أجبان', 12, 30, 16, 310, 100],
+    ['كنتاكي دجاج (قطعة)', 26, 8, 15, 260, 100],
+    ['تشيكن ناجتس', 15, 15, 20, 300, 100],
+    ['هوت دوج (سندوتش)', 12, 20, 20, 290, 100],
+    ['توست جبنة', 15, 30, 18, 340, 100],
+    ['ساندوتش جبنة رومي', 15, 40, 15, 340, 150],
+    ['سندوتش شاورما (كامل)', 18, 40, 15, 350, 250],
+  ],
+  'الحلويات والمخبوزات': [
+    ['كرواسون سادة', 8, 45, 22, 406, 60],
+    ['دونات', 5, 51, 22, 452, 60],
+    ['كيك سادة', 5, 55, 20, 400, 80],
+    ['كيك شوكولاتة', 5, 55, 22, 410, 80],
+    ['مافن', 5, 50, 17, 377, 80],
+    ['بسكويت شاي', 7, 75, 12, 460, 10],
+    ['بقلاوة', 5, 45, 25, 430, 30],
+    ['كنافة', 7, 40, 20, 380, 100],
+    ['بسبوسة', 5, 52, 12, 340, 80],
+    ['زلابية / لقمة القاضي', 5, 40, 25, 400, 30],
+    ['أم علي', 6, 30, 15, 280, 150],
+    ['مهلبية', 4, 25, 5, 155, 150],
+    ['أرز باللبن', 3.5, 25, 3, 143, 150],
+    ['كاسترد', 4, 20, 4, 130, 150],
+    ['بلح الشام', 4, 45, 22, 385, 30],
+    ['شعرية باللبن', 4, 30, 3, 160, 150],
+    ['شوكولاتة داكنة 70%', 8, 46, 43, 598, 30],
+    ['شوكولاتة حليب', 7, 59, 30, 535, 30],
+    ['آيس كريم فانيليا', 3.5, 24, 11, 207, 120],
+    ['آيس كريم شوكولاتة', 4, 28, 11, 216, 120],
+  ],
+  'السناكس والوجبات الخفيفة': [
+    ['شيبسي (بطاطس مقلية)', 6, 53, 34, 536, 30],
+    ['بوب كورن مملح', 12, 78, 4, 387, 30],
+    ['تشيتوس', 6, 60, 30, 570, 30],
+    ['دوريتوس', 7, 60, 26, 520, 30],
+    ['بسكويت أوريو', 5, 71, 20, 480, 12],
+    ['كيك بار محشي', 5, 60, 20, 420, 25],
+    ['كيت كات', 7, 60, 26, 518, 45],
+    ['مارس بار', 4, 68, 17, 449, 45],
+    ['سنيكرز', 9, 55, 24, 488, 50],
+    ['بسكويت مقرمش (كراكرز)', 9, 71, 11, 434, 15],
+    ['جرانولا بار', 8, 64, 14, 407, 30],
+  ],
+  'المشروبات — ساخنة': [
+    ['قهوة سوداء (بدون سكر)', 0.1, 0, 0, 2, 200],
+    ['قهوة تركية سادة', 0.2, 0.4, 0, 3, 100],
+    ['قهوة تركية بسكر', 0.2, 10, 0, 40, 100],
+    ['إسبريسو', 0.1, 0, 0.2, 9, 30],
+    ['كابتشينو', 3, 4, 3, 55, 180],
+    ['لاتيه', 3, 6, 2, 65, 240],
+    ['نسكافيه سادة (بدون سكر)', 0.5, 3, 0, 10, 200],
+    ['نسكافيه 3 في 1', 1, 14, 1, 75, 200],
+    ['موكا', 3, 15, 4, 100, 240],
+    ['شاي أسود (بدون سكر)', 0, 0, 0, 1, 200],
+    ['شاي بسكر (ملعقة)', 0, 8, 0, 32, 200],
+    ['شاي أخضر', 0, 0, 0, 1, 200],
+    ['كركديه (ساخن، بسكر)', 0.4, 10, 0, 40, 200],
+    ['ينسون', 0.2, 0.5, 0, 3, 200],
+    ['شاي بالنعناع', 0, 0.5, 0, 2, 200],
+    ['حلبة (مشروب)', 0.5, 8, 0.5, 35, 200],
+    ['سحلب', 3, 20, 5, 140, 200],
+    ['شوكولاتة ساخنة', 3, 15, 5, 110, 200],
+  ],
+  'المشروبات — عصائر وباردة': [
+    ['ماء', 0, 0, 0, 0, 250],
+    ['ماء جوز الهند', 0.7, 3.7, 0.2, 19, 250],
+    ['عصير برتقال طازج', 0.7, 10, 0.2, 45, 250],
+    ['عصير تفاح', 0.1, 11, 0.1, 46, 250],
+    ['عصير مانجو', 0.4, 15, 0.2, 60, 250],
+    ['عصير جوافة', 0.6, 11, 0.4, 50, 250],
+    ['عصير فراولة', 0.4, 10, 0.3, 45, 250],
+    ['عصير قصب', 0.6, 27, 0.1, 108, 250],
+    ['عصير رمان', 0.4, 15, 0.3, 63, 250],
+    ['عصير ليمون بالنعناع (بسكر)', 0.1, 6, 0, 25, 250],
+    ['تمر هندي (شراب)', 0.2, 12, 0, 48, 250],
+    ['خروب (شراب)', 0.5, 15, 0, 60, 250],
+    ['سوبيا', 1.5, 15, 3, 90, 250],
+    ['لبن رايب', 3.3, 4.6, 3.3, 60, 240],
+    ['حليب بالشوكولاتة', 3.5, 10, 2, 76, 240],
+    ['ميلك شيك فانيليا', 3, 13, 6, 112, 300],
+    ['ميلك شيك شوكولاتة', 3, 15, 6, 120, 300],
+  ],
+  'المشروبات — غازية وطاقة': [
+    ['كوكاكولا', 0, 10.6, 0, 42, 330],
+    ['بيبسي', 0, 11, 0, 41, 330],
+    ['سفن أب', 0, 10, 0, 40, 330],
+    ['سبرايت', 0, 9, 0, 38, 330],
+    ['ميرندا برتقال', 0, 12, 0, 47, 330],
+    ['كوكاكولا زيرو / دايت', 0, 0, 0, 1, 330],
+    ['بيبسي دايت', 0, 0, 0, 1, 330],
+    ['مياه معدنية غازية', 0, 0, 0, 0, 330],
+    ['ريد بول (طاقة)', 0.4, 11, 0, 45, 250],
+    ['Gatorade / بوكاري', 0, 6, 0, 25, 500],
+  ],
+};
+
+const ALL_FOODS = Object.entries(FOODS).flatMap(([cat, items], catIdx) =>
+  items.map(([name, protein, carbs, fats, cal, unit], i) => ({
+    id: `${catIdx}-${i}`, category: cat, name, protein, carbs, fats, cal, unit
+  }))
+);
+const CATEGORIES = ['الكل', ...Object.keys(FOODS)];
+
+// ============ Helpers ============
+const fmt = (n, d = 1) => (n === 0 || !n) ? (d === 0 ? '0' : '0.0') : (d === 0 ? Math.round(n).toString() : n.toFixed(d));
+const pct = (v, t) => t > 0 ? Math.min(100, (v / t) * 100) : 0;
+const getDateKey = (offset = 0) => {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return d.toISOString().split('T')[0];
+};
+const formatDateAr = (key) => {
+  try {
+    const d = new Date(key + 'T00:00:00');
+    return d.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  } catch { return key; }
+};
+const calcTotals = (items) => items.reduce((a, m) => ({
+  protein: a.protein + (m.protein * m.qty) / 100,
+  carbs:   a.carbs   + (m.carbs   * m.qty) / 100,
+  fats:    a.fats    + (m.fats    * m.qty) / 100,
+  cal:     a.cal     + (m.cal     * m.qty) / 100,
+}), { protein: 0, carbs: 0, fats: 0, cal: 0 });
+
+// ============ Excel export ============
+const exportExcel = (dateKey, items, targets) => {
+  const totals = calcTotals(items);
+  const data = [
+    ['📊 تقرير القيم الغذائية'],
+    ['التاريخ', formatDateAr(dateKey)],
+    ['عدد الأصناف', items.length],
+    [],
+    ['#', 'الصنف', 'الكمية (جم)', 'بروتين (جم)', 'كارب (جم)', 'دهون (جم)', 'سعرات'],
+    ...items.map((i, idx) => [
+      idx + 1, i.name, i.qty,
+      +(i.protein * i.qty / 100).toFixed(1),
+      +(i.carbs * i.qty / 100).toFixed(1),
+      +(i.fats * i.qty / 100).toFixed(1),
+      Math.round(i.cal * i.qty / 100)
+    ]),
+    [],
+    ['', 'الإجمالي', '', +totals.protein.toFixed(1), +totals.carbs.toFixed(1), +totals.fats.toFixed(1), Math.round(totals.cal)],
+    ['', 'الهدف', '', targets.protein, targets.carbs, targets.fats, targets.cal],
+    ['', 'الفرق', '',
+      +(totals.protein - targets.protein).toFixed(1),
+      +(totals.carbs - targets.carbs).toFixed(1),
+      +(totals.fats - targets.fats).toFixed(1),
+      Math.round(totals.cal - targets.cal)
+    ],
+    ['', 'نسبة الهدف %', '',
+      +pct(totals.protein, targets.protein).toFixed(0) + '%',
+      +pct(totals.carbs, targets.carbs).toFixed(0) + '%',
+      +pct(totals.fats, targets.fats).toFixed(0) + '%',
+      +pct(totals.cal, targets.cal).toFixed(0) + '%',
+    ],
+  ];
+  const ws = XLSX.utils.aoa_to_sheet(data);
+  ws['!cols'] = [{wch:4},{wch:35},{wch:12},{wch:14},{wch:12},{wch:12},{wch:12}];
+  if (!ws['!views']) ws['!views'] = [{}];
+  ws['!views'][0].RTL = true;
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'السجل');
+  XLSX.writeFile(wb, `nutrition-${dateKey}.xlsx`);
+};
+
+// ============ PDF (via hidden iframe) ============
+const exportPDF = (dateKey, items, targets) => {
+  const totals = calcTotals(items);
+  const bodyHTML = generatePrintHTML(dateKey, items, totals, targets);
+  const html = `<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <title>تقرير التغذية - ${dateKey}</title>
+  <style>
+    body { margin: 0; font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
+    @page { margin: 15mm; size: A4; }
+    @media print { body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+  </style>
+</head>
+<body>${bodyHTML}</body>
+</html>`;
+  const blob = new Blob([html], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const iframe = document.createElement('iframe');
+  iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+  iframe.src = url;
+  document.body.appendChild(iframe);
+  iframe.onload = () => {
+    setTimeout(() => {
+      try {
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+      } catch (e) { console.error(e); }
+      setTimeout(() => {
+        try { document.body.removeChild(iframe); } catch (e) {}
+        URL.revokeObjectURL(url);
+      }, 1500);
+    }, 300);
+  };
+};
+
+const generatePrintHTML = (dateKey, items, totals, targets) => {
+  const rows = items.map((i, idx) => `
+    <tr>
+      <td style="text-align:center">${idx + 1}</td>
+      <td>${i.name}</td>
+      <td style="text-align:center">${i.qty}</td>
+      <td style="text-align:center">${fmt(i.protein * i.qty / 100, 1)}</td>
+      <td style="text-align:center">${fmt(i.carbs * i.qty / 100, 1)}</td>
+      <td style="text-align:center">${fmt(i.fats * i.qty / 100, 1)}</td>
+      <td style="text-align:center">${fmt(i.cal * i.qty / 100, 0)}</td>
+    </tr>
+  `).join('');
+  return `
+    <div dir="rtl" style="font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; padding: 24px; color: #0F172A;">
+      <div style="text-align:center; border-bottom: 3px solid ${C.gold}; padding-bottom: 12px; margin-bottom: 16px;">
+        <h1 style="color:${C.navy}; margin:0 0 4px; font-size:22px;">📊 تقرير القيم الغذائية</h1>
+        <div style="color:${C.slate500}; font-size:13px;">${formatDateAr(dateKey)}</div>
+      </div>
+      <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:16px;">
+        <thead>
+          <tr style="background:${C.navy}; color:${C.gold};">
+            <th style="padding:8px; border:1px solid ${C.slate200};">#</th>
+            <th style="padding:8px; border:1px solid ${C.slate200}; text-align:right;">الصنف</th>
+            <th style="padding:8px; border:1px solid ${C.slate200};">الكمية (جم)</th>
+            <th style="padding:8px; border:1px solid ${C.slate200};">بروتين</th>
+            <th style="padding:8px; border:1px solid ${C.slate200};">كارب</th>
+            <th style="padding:8px; border:1px solid ${C.slate200};">دهون</th>
+            <th style="padding:8px; border:1px solid ${C.slate200};">سعرات</th>
+          </tr>
+        </thead>
+        <tbody style="background:white;">${rows}</tbody>
+        <tfoot>
+          <tr style="background:${C.goldPale}; font-weight:700;">
+            <td colspan="3" style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">الإجمالي</td>
+            <td style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">${fmt(totals.protein, 1)}</td>
+            <td style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">${fmt(totals.carbs, 1)}</td>
+            <td style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">${fmt(totals.fats, 1)}</td>
+            <td style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">${fmt(totals.cal, 0)}</td>
+          </tr>
+          <tr style="background:${C.slate100};">
+            <td colspan="3" style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">الهدف اليومي</td>
+            <td style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">${targets.protein}</td>
+            <td style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">${targets.carbs}</td>
+            <td style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">${targets.fats}</td>
+            <td style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">${targets.cal}</td>
+          </tr>
+          <tr>
+            <td colspan="3" style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">نسبة تحقيق الهدف</td>
+            <td style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">${fmt(pct(totals.protein, targets.protein), 0)}%</td>
+            <td style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">${fmt(pct(totals.carbs, targets.carbs), 0)}%</td>
+            <td style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">${fmt(pct(totals.fats, targets.fats), 0)}%</td>
+            <td style="padding:8px; border:1px solid ${C.slate200}; text-align:center;">${fmt(pct(totals.cal, targets.cal), 0)}%</td>
+          </tr>
+        </tfoot>
+      </table>
+      <div style="text-align:center; color:${C.slate500}; font-size:11px; margin-top:24px; padding-top:12px; border-top:1px solid ${C.slate200};">
+        تم التصدير من حاسبة السعرات والبروتين · ${new Date().toLocaleString('ar-EG')}
+      </div>
+    </div>
+  `;
+};
+
+// ============ Main App ============
+function App() {
+  const [tab, setTab] = useState('dashboard');
+  const [addMode, setAddMode] = useState('today'); // 'today' | 'plan'
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('الكل');
+  const [meal, setMeal] = useState([]);
+  const [plan, setPlan] = useState([]);
+  const [history, setHistory] = useState({});
+  const [weights, setWeights] = useState({}); // { "2026-07-24": 111.5 }
+  const [savedMeals, setSavedMeals] = useState([]);
+  const [selected, setSelected] = useState(null);
+  const [qty, setQty] = useState(100);
+  const [targets, setTargets] = useState({ protein: 224, carbs: 200, fats: 65, cal: 2000, weight: 90 });
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [saveName, setSaveName] = useState('');
+  const [savingMeal, setSavingMeal] = useState(false);
+  const [viewingDay, setViewingDay] = useState(null);
+  const [confirmDeleteDay, setConfirmDeleteDay] = useState(null);
+  const [compareDate, setCompareDate] = useState(null);
+  const [logWeight, setLogWeight] = useState(false);
+  const [weightInput, setWeightInput] = useState('');
+  const [weightDateInput, setWeightDateInput] = useState(getDateKey());
+
+  // Load + day rollover
+  useEffect(() => {
+    (async () => {
+      const currentDate = getDateKey();
+      let hist = {};
+      try { const h = await window.storage.get('history'); if (h) hist = JSON.parse(h.value); } catch (e) {}
+      let curMeal = [];
+      try { const m = await window.storage.get('meal_today'); if (m) curMeal = JSON.parse(m.value); } catch (e) {}
+      let stored;
+      try { const d = await window.storage.get('today_date'); if (d) stored = d.value; } catch (e) {}
+
+      if (stored && stored !== currentDate && curMeal.length > 0) {
+        hist[stored] = curMeal;
+        try { await window.storage.set('history', JSON.stringify(hist)); } catch (e) {}
+        curMeal = [];
+        try { await window.storage.set('meal_today', JSON.stringify([])); } catch (e) {}
+      }
+      try { await window.storage.set('today_date', currentDate); } catch (e) {}
+      setHistory(hist); setMeal(curMeal);
+
+      try { const p = await window.storage.get('plan'); if (p) setPlan(JSON.parse(p.value)); } catch (e) {}
+      try {
+        const t = await window.storage.get('targets');
+        if (t) setTargets(prev => ({ ...prev, ...JSON.parse(t.value) }));
+      } catch (e) {}
+      try { const s = await window.storage.get('saved_meals'); if (s) setSavedMeals(JSON.parse(s.value)); } catch (e) {}
+      try { const w = await window.storage.get('weights'); if (w) setWeights(JSON.parse(w.value)); } catch (e) {}
+    })();
+  }, []);
+
+  const save = async (key, val) => { try { await window.storage.set(key, JSON.stringify(val)); } catch (e) {} };
+  const setMealP = (v) => { setMeal(v); save('meal_today', v); };
+  const setPlanP = (v) => { setPlan(v); save('plan', v); };
+  const setHistP = (v) => { setHistory(v); save('history', v); };
+  const setTargetsP = (v) => { setTargets(v); save('targets', v); };
+  const setSavedP = (v) => { setSavedMeals(v); save('saved_meals', v); };
+  const setWeightsP = (v) => { setWeights(v); save('weights', v); };
+
+  const saveWeight = () => {
+    const w = parseFloat(weightInput);
+    if (!w || w <= 0 || w > 500) return;
+    setWeightsP({ ...weights, [weightDateInput]: w });
+    setLogWeight(false); setWeightInput('');
+  };
+  const deleteWeight = (key) => {
+    const nw = { ...weights };
+    delete nw[key];
+    setWeightsP(nw);
+  };
+
+  const totals = useMemo(() => calcTotals(meal), [meal]);
+  const planTotals = useMemo(() => calcTotals(plan), [plan]);
+  const yesterdayKey = useMemo(() => getDateKey(-1), []);
+  const yesterdayTotals = useMemo(() => calcTotals(history[yesterdayKey] || []), [history, yesterdayKey]);
+  const hasYesterday = (history[yesterdayKey]?.length || 0) > 0;
+
+  const filtered = useMemo(() => {
+    const s = search.trim();
+    return ALL_FOODS.filter(f => {
+      if (category !== 'الكل' && f.category !== category) return false;
+      if (s && !f.name.includes(s)) return false;
+      return true;
+    });
+  }, [search, category]);
+
+  const openFood = (food) => { setSelected(food); setQty(food.unit || 100); };
+  const addFood = (mode) => {
+    if (!selected || qty <= 0) return;
+    const item = { ...selected, qty: Number(qty), logId: Date.now() + Math.random() };
+    if (mode === 'plan') setPlanP([...plan, item]);
+    else setMealP([...meal, item]);
+    setSelected(null);
+  };
+  const removeMeal = (id) => setMealP(meal.filter(m => m.logId !== id));
+  const removePlan = (id) => setPlanP(plan.filter(p => p.logId !== id));
+
+  const endDay = () => {
+    const currentDate = getDateKey();
+    if (meal.length > 0) setHistP({ ...history, [currentDate]: meal });
+    setMealP([]);
+    setConfirmReset(false);
+    setTab('log');
+  };
+
+  const applyPlanToToday = () => {
+    setMealP([...meal, ...plan.map(p => ({ ...p, logId: Date.now() + Math.random() }))]);
+    setPlanP([]);
+    setTab('log');
+  };
+
+  const saveCurrentMeal = () => {
+    if (!saveName.trim() || meal.length === 0) return;
+    setSavedP([...savedMeals, { name: saveName.trim(), items: meal, id: Date.now() }]);
+    setSaveName(''); setSavingMeal(false);
+  };
+  const loadSavedMeal = (s) => setMealP([...meal, ...s.items.map(i => ({...i, logId: Date.now() + Math.random()}))]);
+  const deleteSaved = (id) => setSavedP(savedMeals.filter(s => s.id !== id));
+  const deleteHistoryDay = (key) => {
+    const newHist = { ...history };
+    delete newHist[key];
+    setHistP(newHist);
+    setConfirmDeleteDay(null);
+    if (viewingDay === key) setViewingDay(null);
+  };
+
+  const historyKeys = useMemo(() =>
+    Object.keys(history).sort((a, b) => b.localeCompare(a))
+  , [history]);
+
+  return (
+    <div dir="rtl" style={{ backgroundColor: C.bg, minHeight: '100vh', fontFamily: 'system-ui, "Segoe UI", Tahoma, sans-serif', color: C.slate900 }}>
+      {/* Header - Mobile compact */}
+      <header style={{ backgroundColor: C.navy, color: 'white', padding: '14px 14px 12px', borderBottom: `3px solid ${C.gold}` }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <Utensils size={20} style={{ color: C.gold, flexShrink: 0 }} />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h1 style={{ fontSize: 15, fontWeight: 700, margin: 0, color: C.gold, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>حاسبة السعرات والبروتين</h1>
+            <p style={{ fontSize: 10, opacity: 0.7, margin: '1px 0 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{formatDateAr(getDateKey())}</p>
+          </div>
+          <button onClick={() => setTab('targets')}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: tab === 'targets' ? C.gold : 'rgba(255,255,255,0.7)', padding: 4, display: 'flex' }}>
+            <Target size={20} />
+          </button>
+        </div>
+      </header>
+
+      {/* Dashboard - Mobile */}
+      <div style={{ backgroundColor: C.navyDark, padding: '10px 10px 12px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 5 }}>
+          <MetricCard label="سعرة" value={totals.cal} target={targets.cal} unit="" precision={0} accent={C.gold} yesterday={hasYesterday ? yesterdayTotals.cal : null} />
+          <MetricCard label="بروتين" value={totals.protein} target={targets.protein} unit="" precision={0} accent="#60A5FA" yesterday={hasYesterday ? yesterdayTotals.protein : null} />
+          <MetricCard label="كارب" value={totals.carbs} target={targets.carbs} unit="" precision={0} accent="#FBBF24" yesterday={hasYesterday ? yesterdayTotals.carbs : null} />
+          <MetricCard label="دهون" value={totals.fats} target={targets.fats} unit="" precision={0} accent="#F87171" yesterday={hasYesterday ? yesterdayTotals.fats : null} />
+        </div>
+      </div>
+
+      <main style={{ maxWidth: 1200, margin: '0 auto', padding: '10px 10px 90px' }}>
+
+        {/* ===== DASHBOARD ===== */}
+        {tab === 'dashboard' && (
+          <DashboardView
+            weights={weights}
+            history={history}
+            meal={meal}
+            targets={targets}
+            historyKeys={historyKeys}
+            compareDate={compareDate}
+            onSelectCompare={setCompareDate}
+            onOpenLogWeight={() => {
+              setWeightDateInput(getDateKey());
+              setWeightInput(weights[getDateKey()]?.toString() || '');
+              setLogWeight(true);
+            }}
+            onDeleteWeight={deleteWeight}
+          />
+        )}
+
+        {/* ===== BROWSE ===== */}
+        {tab === 'browse' && (
+          <>
+            {/* Mode toggle */}
+            <div style={{ display: 'flex', gap: 6, marginBottom: 12, backgroundColor: 'white', padding: 4, borderRadius: 10, border: `1px solid ${C.slate200}` }}>
+              <button onClick={() => setAddMode('today')} style={modeBtn(addMode === 'today')}>
+                <Utensils size={14} /> إضافة إلى اليوم
+              </button>
+              <button onClick={() => setAddMode('plan')} style={modeBtn(addMode === 'plan')}>
+                <ClipboardList size={14} /> إضافة إلى التخطيط
+              </button>
+            </div>
+
+            <div style={{ position: 'relative', marginBottom: 10 }}>
+              <Search size={17} style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: C.slate500 }} />
+              <input type="text" value={search} onChange={e => setSearch(e.target.value)}
+                placeholder="ابحث عن صنف... (مثال: صدر دجاج، أرز، كوكا)"
+                style={{ width: '100%', padding: '11px 40px 11px 12px', fontSize: 14, border: `1.5px solid ${C.slate200}`, borderRadius: 10, backgroundColor: 'white', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }} />
+            </div>
+
+            <div style={{ overflowX: 'auto', marginBottom: 14, paddingBottom: 4 }}>
+              <div style={{ display: 'flex', gap: 6, minWidth: 'max-content' }}>
+                {CATEGORIES.map(cat => (
+                  <button key={cat} onClick={() => setCategory(cat)}
+                    style={{
+                      padding: '6px 13px', fontSize: 12, whiteSpace: 'nowrap',
+                      backgroundColor: category === cat ? C.gold : 'white',
+                      color: category === cat ? C.navy : C.slate700,
+                      border: `1.5px solid ${category === cat ? C.gold : C.slate200}`,
+                      borderRadius: 20, cursor: 'pointer', fontWeight: category === cat ? 700 : 500, fontFamily: 'inherit'
+                    }}>
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              {filtered.map(f => (
+                <button key={f.id} onClick={() => openFood(f)}
+                  style={{ textAlign: 'right', padding: 10, backgroundColor: 'white', border: `1.5px solid ${C.slate200}`, borderRadius: 12, cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 6, fontFamily: 'inherit' }}>
+                  <div style={{ fontWeight: 700, color: C.navy, fontSize: 12, lineHeight: 1.4, minHeight: 34 }}>{f.name}</div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 3, paddingTop: 6, borderTop: `1px dashed ${C.slate200}` }}>
+                    <Chip label="سعرة" value={fmt(f.cal, 0)} color={C.gold} />
+                    <Chip label="بروتين" value={fmt(f.protein, 1)} color="#3B82F6" />
+                    <Chip label="كارب" value={fmt(f.carbs, 1)} color="#F59E0B" />
+                    <Chip label="دهون" value={fmt(f.fats, 1)} color="#EF4444" />
+                  </div>
+                  <div style={{ fontSize: 8, color: C.slate500, textAlign: 'center' }}>لكل 100 جم</div>
+                </button>
+              ))}
+              {filtered.length === 0 && (
+                <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: 40, color: C.slate500 }}>مفيش نتائج</div>
+              )}
+            </div>
+          </>
+        )}
+
+        {/* ===== TODAY LOG ===== */}
+        {tab === 'log' && (
+          <>
+            {meal.length === 0 ? (
+              <EmptyState icon={Utensils} title="سجل اليوم فاضي" subtitle='روح على "تصفح" وضيف أول صنف' />
+            ) : (
+              <>
+                <ActionBar>
+                  <ActionBtn onClick={() => setSavingMeal(true)} color={C.navy} textColor={C.gold} icon={Bookmark}>احفظ الوجبة</ActionBtn>
+                  <ActionBtn onClick={() => exportPDF(getDateKey(), meal, targets)} color="white" textColor={C.navy} border icon={FileText}>PDF</ActionBtn>
+                  <ActionBtn onClick={() => exportExcel(getDateKey(), meal, targets)} color="white" textColor={C.green} border borderColor={C.green} icon={FileSpreadsheet}>Excel</ActionBtn>
+                  <ActionBtn onClick={() => setConfirmReset(true)} color="white" textColor={C.red} border borderColor={C.red} icon={RefreshCw}>يوم جديد</ActionBtn>
+                </ActionBar>
+
+                {hasYesterday && (
+                  <CompareCard todayTotals={totals} yesterdayTotals={yesterdayTotals} yesterdayKey={yesterdayKey} />
+                )}
+
+                <ItemList items={meal} onRemove={removeMeal} />
+              </>
+            )}
+
+            {savedMeals.length > 0 && (
+              <div style={{ marginTop: 28 }}>
+                <h3 style={{ fontSize: 14, color: C.slate700, marginBottom: 8 }}>الوجبات المحفوظة</h3>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 6 }}>
+                  {savedMeals.map(s => (
+                    <div key={s.id} style={{ backgroundColor: 'white', border: `1px solid ${C.slate200}`, borderRadius: 8, padding: 9, display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontWeight: 600, color: C.navy, fontSize: 12 }}>{s.name}</div>
+                        <div style={{ fontSize: 10, color: C.slate500 }}>{s.items.length} صنف · {fmt(calcTotals(s.items).cal, 0)} سعرة</div>
+                      </div>
+                      <button onClick={() => loadSavedMeal(s)} style={{ padding: '5px 9px', backgroundColor: C.gold, color: C.navy, border: 'none', borderRadius: 6, cursor: 'pointer', fontWeight: 700, fontSize: 11, fontFamily: 'inherit' }}>ضيف</button>
+                      <button onClick={() => deleteSaved(s.id)} style={{ padding: 5, backgroundColor: 'transparent', color: C.slate500, border: 'none', cursor: 'pointer', display: 'flex' }}><X size={13} /></button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </>
+        )}
+
+        {/* ===== PLAN ===== */}
+        {tab === 'plan' && (
+          <>
+            <div style={{ padding: 12, backgroundColor: C.goldPale, borderRadius: 10, marginBottom: 12, fontSize: 12, color: C.slate700, lineHeight: 1.6 }}>
+              📋 خطط لوجبة قبل ما تأكلها. لما تتأكد إنها في حدود هدفك، اضغط "طبّق التخطيط في سجل اليوم".
+            </div>
+
+            {plan.length === 0 ? (
+              <>
+                <EmptyState icon={ClipboardList} title="التخطيط فاضي" subtitle="اضغط 'تصفح' واختار وضع 'إضافة إلى التخطيط'" />
+                <div style={{ textAlign: 'center', marginTop: 12 }}>
+                  <button onClick={() => { setAddMode('plan'); setTab('browse'); }}
+                    style={{ padding: '10px 20px', backgroundColor: C.navy, color: C.gold, border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 700, fontFamily: 'inherit', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                    <Plus size={16} /> ابدأ التخطيط
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <PlanSummary totals={planTotals} targets={targets} currentTotals={totals} />
+
+                <ActionBar>
+                  <ActionBtn onClick={applyPlanToToday} color={C.green} textColor="white" icon={Check}>طبّق التخطيط في سجل اليوم</ActionBtn>
+                  <ActionBtn onClick={() => setPlanP([])} color="white" textColor={C.red} border borderColor={C.red} icon={Trash2}>امسح التخطيط</ActionBtn>
+                </ActionBar>
+
+                <ItemList items={plan} onRemove={removePlan} />
+              </>
+            )}
+          </>
+        )}
+
+        {/* ===== HISTORY ===== */}
+        {tab === 'history' && (
+          <>
+            {viewingDay ? (
+              <HistoryDayView
+                dateKey={viewingDay}
+                items={history[viewingDay] || []}
+                targets={targets}
+                onBack={() => setViewingDay(null)}
+                onDelete={() => setConfirmDeleteDay(viewingDay)}
+                onExportPDF={() => exportPDF(viewingDay, history[viewingDay] || [], targets)}
+                onExportExcel={() => exportExcel(viewingDay, history[viewingDay] || [], targets)}
+              />
+            ) : historyKeys.length === 0 ? (
+              <EmptyState icon={Calendar} title="السجل التاريخي فاضي" subtitle="لما تخلص يوم، السجل ينحفظ هنا أوتوماتيك" />
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <div style={{ fontSize: 12, color: C.slate500, marginBottom: 4 }}>اضغط على أي يوم عشان تشوف التفاصيل</div>
+                {historyKeys.map(key => {
+                  const dayItems = history[key];
+                  const dayTotals = calcTotals(dayItems);
+                  const inTarget = dayTotals.cal <= targets.cal * 1.05;
+                  return (
+                    <button key={key} onClick={() => setViewingDay(key)}
+                      style={{ textAlign: 'right', backgroundColor: 'white', border: `1px solid ${C.slate200}`, borderRadius: 10, padding: 12, cursor: 'pointer', fontFamily: 'inherit', display: 'flex', gap: 12, alignItems: 'center' }}>
+                      <div style={{ backgroundColor: inTarget ? C.greenSoft : C.redSoft, color: inTarget ? C.green : C.red, width: 40, height: 40, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <Calendar size={20} />
+                      </div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontWeight: 700, color: C.navy, fontSize: 13 }}>{formatDateAr(key)}</div>
+                        <div style={{ fontSize: 11, color: C.slate500, marginTop: 2 }}>{dayItems.length} صنف</div>
+                      </div>
+                      <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                        <MiniPill label="سعرة" value={fmt(dayTotals.cal, 0)} color={C.gold} />
+                        <MiniPill label="بروتين" value={fmt(dayTotals.protein, 0)} color="#3B82F6" />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </>
+        )}
+
+        {/* ===== TARGETS ===== */}
+        {tab === 'targets' && (
+          <div style={{ backgroundColor: 'white', border: `1px solid ${C.slate200}`, borderRadius: 12, padding: 20, maxWidth: 500 }}>
+            <h3 style={{ fontSize: 16, color: C.navy, marginTop: 0, marginBottom: 4, fontWeight: 700 }}>الأهداف اليومية</h3>
+            <p style={{ fontSize: 12, color: C.slate500, marginTop: 0, marginBottom: 20 }}>عدّل الأرقام دي لحساب نسبة التقدم في اللوحة العلوية</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <TargetInput label="الوزن (الهدف)" unit="كجم" value={targets.weight} onChange={v => setTargetsP({ ...targets, weight: v })} color={C.gold} />
+              <TargetInput label="السعرات" unit="سعرة" value={targets.cal} onChange={v => setTargetsP({ ...targets, cal: v })} color={C.gold} />
+              <TargetInput label="البروتين" unit="جم" value={targets.protein} onChange={v => setTargetsP({ ...targets, protein: v })} color="#3B82F6" />
+              <TargetInput label="الكارب" unit="جم" value={targets.carbs} onChange={v => setTargetsP({ ...targets, carbs: v })} color="#F59E0B" />
+              <TargetInput label="الدهون" unit="جم" value={targets.fats} onChange={v => setTargetsP({ ...targets, fats: v })} color="#EF4444" />
+            </div>
+            <div style={{ marginTop: 20, padding: 12, backgroundColor: C.goldPale, borderRadius: 8, fontSize: 12, color: C.slate700, lineHeight: 1.6 }}>
+              💡 الأهداف بتتحفظ أوتوماتيك على الجهاز.
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* ===== Add Food Modal ===== */}
+      {selected && (
+        <Modal onClose={() => setSelected(null)}>
+          <div style={{ padding: 20 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 4 }}>
+              <div>
+                <h3 style={{ margin: 0, fontSize: 17, color: C.navy, fontWeight: 700 }}>{selected.name}</h3>
+                <div style={{ fontSize: 11, color: C.slate500, marginTop: 4 }}>{selected.category}</div>
+              </div>
+              <button onClick={() => setSelected(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, color: C.slate500 }}><X size={20} /></button>
+            </div>
+
+            <div style={{ margin: '16px 0 12px', padding: 12, backgroundColor: C.slate50, borderRadius: 8 }}>
+              <div style={{ fontSize: 11, color: C.slate500, marginBottom: 8, textAlign: 'center' }}>القيم لكل 100 جم</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 5 }}>
+                <MiniStat label="سعرة" value={fmt(selected.cal, 0)} color={C.gold} />
+                <MiniStat label="بروتين" value={fmt(selected.protein, 1)} color="#3B82F6" />
+                <MiniStat label="كارب" value={fmt(selected.carbs, 1)} color="#F59E0B" />
+                <MiniStat label="دهون" value={fmt(selected.fats, 1)} color="#EF4444" />
+              </div>
+            </div>
+
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: C.slate700, marginBottom: 6 }}>الكمية بالجرام:</label>
+            <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 6 }}>
+              <button onClick={() => setQty(Math.max(0, Number(qty) - 10))} style={qtyBtn}>-10</button>
+              <input type="number" value={qty} onChange={e => setQty(e.target.value)}
+                style={{ flex: 1, padding: '10px 12px', fontSize: 18, fontWeight: 700, textAlign: 'center', border: `2px solid ${C.gold}`, borderRadius: 8, backgroundColor: '#FFFDF5', color: C.navy, outline: 'none', fontFamily: 'inherit' }} />
+              <button onClick={() => setQty(Number(qty) + 10)} style={qtyBtn}>+10</button>
+            </div>
+            <div style={{ display: 'flex', gap: 5, marginBottom: 14, flexWrap: 'wrap' }}>
+              {[50, 100, 150, 200, selected.unit].filter((v, i, a) => v && a.indexOf(v) === i).map(v => (
+                <button key={v} onClick={() => setQty(v)}
+                  style={{ padding: '4px 11px', backgroundColor: Number(qty) === v ? C.gold : 'white', color: Number(qty) === v ? C.navy : C.slate700, border: `1.5px solid ${Number(qty) === v ? C.gold : C.slate200}`, borderRadius: 14, cursor: 'pointer', fontSize: 11, fontWeight: 600, fontFamily: 'inherit' }}>{v} جم</button>
+              ))}
+            </div>
+
+            <div style={{ padding: 10, backgroundColor: C.greenSoft, borderRadius: 8, marginBottom: 14 }}>
+              <div style={{ fontSize: 10, color: '#166534', marginBottom: 5, textAlign: 'center', fontWeight: 600 }}>الإجمالي عند {qty} جم</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 5 }}>
+                <MiniStat label="سعرة" value={fmt((selected.cal * qty) / 100, 0)} color={C.gold} />
+                <MiniStat label="بروتين" value={fmt((selected.protein * qty) / 100, 1)} color="#3B82F6" />
+                <MiniStat label="كارب" value={fmt((selected.carbs * qty) / 100, 1)} color="#F59E0B" />
+                <MiniStat label="دهون" value={fmt((selected.fats * qty) / 100, 1)} color="#EF4444" />
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button onClick={() => addFood('today')} disabled={qty <= 0}
+                style={{ flex: 1, padding: '14px', backgroundColor: C.navy, color: C.gold, border: 'none', borderRadius: 12, fontSize: 14, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontFamily: 'inherit', opacity: qty <= 0 ? 0.4 : 1 }}>
+                <Utensils size={16} /> إضافة لليوم
+              </button>
+              <button onClick={() => addFood('plan')} disabled={qty <= 0}
+                style={{ flex: 1, padding: '14px', backgroundColor: 'white', color: C.navy, border: `2px solid ${C.gold}`, borderRadius: 12, fontSize: 14, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontFamily: 'inherit', opacity: qty <= 0 ? 0.4 : 1 }}>
+                <ClipboardList size={16} /> للتخطيط
+              </button>
+            </div>
+            <div style={{ height: 12 }} />
+          </div>
+        </Modal>
+      )}
+
+      {/* Confirm reset (end day) */}
+      {confirmReset && (
+        <Modal onClose={() => setConfirmReset(false)}>
+          <div style={{ padding: 24, textAlign: 'center' }}>
+            <RefreshCw size={36} style={{ color: C.gold, marginBottom: 12 }} />
+            <h3 style={{ margin: '0 0 8px', color: C.navy }}>ابدأ يوم جديد؟</h3>
+            <p style={{ margin: '0 0 20px', fontSize: 13, color: C.slate500, lineHeight: 1.6 }}>هيتم حفظ سجل النهارده ({meal.length} صنف) في السجل التاريخي، وسجل اليوم يبدأ فاضي.</p>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button onClick={() => setConfirmReset(false)} style={{ flex: 1, padding: 10, backgroundColor: 'white', color: C.slate700, border: `1.5px solid ${C.slate200}`, borderRadius: 8, cursor: 'pointer', fontWeight: 600, fontFamily: 'inherit' }}>إلغاء</button>
+              <button onClick={endDay} style={{ flex: 1, padding: 10, backgroundColor: C.navy, color: C.gold, border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 700, fontFamily: 'inherit' }}>احفظ وابدأ جديد</button>
+            </div>
+          </div>
+        </Modal>
+      )}
+
+      {/* Confirm delete history day */}
+      {confirmDeleteDay && (
+        <Modal onClose={() => setConfirmDeleteDay(null)}>
+          <div style={{ padding: 24, textAlign: 'center' }}>
+            <Trash2 size={36} style={{ color: C.red, marginBottom: 12 }} />
+            <h3 style={{ margin: '0 0 8px', color: C.navy }}>مسح يوم من السجل؟</h3>
+            <p style={{ margin: '0 0 20px', fontSize: 13, color: C.slate500 }}>{formatDateAr(confirmDeleteDay)}</p>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button onClick={() => setConfirmDeleteDay(null)} style={{ flex: 1, padding: 10, backgroundColor: 'white', color: C.slate700, border: `1.5px solid ${C.slate200}`, borderRadius: 8, cursor: 'pointer', fontWeight: 600, fontFamily: 'inherit' }}>إلغاء</button>
+              <button onClick={() => deleteHistoryDay(confirmDeleteDay)} style={{ flex: 1, padding: 10, backgroundColor: C.red, color: 'white', border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 700, fontFamily: 'inherit' }}>امسح</button>
+            </div>
+          </div>
+        </Modal>
+      )}
+
+      {/* Log weight modal */}
+      {logWeight && (
+        <Modal onClose={() => { setLogWeight(false); setWeightInput(''); }}>
+          <div style={{ padding: 24 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+              <Scale size={22} style={{ color: C.gold }} />
+              <h3 style={{ margin: 0, color: C.navy }}>تسجيل الوزن</h3>
+            </div>
+            <label style={{ display: 'block', fontSize: 12, color: C.slate700, marginBottom: 6, fontWeight: 600 }}>التاريخ:</label>
+            <input type="date" value={weightDateInput} onChange={e => { setWeightDateInput(e.target.value); setWeightInput(weights[e.target.value]?.toString() || ''); }} max={getDateKey()}
+              style={{ width: '100%', padding: '12px 14px', fontSize: 15, border: `1.5px solid ${C.slate200}`, borderRadius: 10, marginBottom: 12, boxSizing: 'border-box', fontFamily: 'inherit', outline: 'none' }} />
+            <label style={{ display: 'block', fontSize: 12, color: C.slate700, marginBottom: 6, fontWeight: 600 }}>الوزن (كجم):</label>
+            <input type="number" value={weightInput} onChange={e => setWeightInput(e.target.value)}
+              step="0.1" min="30" max="300" autoFocus placeholder="مثال: 112.5" inputMode="decimal"
+              style={{ width: '100%', padding: '14px 16px', fontSize: 22, fontWeight: 700, textAlign: 'center', border: `2px solid ${C.gold}`, borderRadius: 10, marginBottom: 16, boxSizing: 'border-box', fontFamily: 'inherit', outline: 'none', color: C.navy, backgroundColor: '#FFFDF5' }} />
+            <div style={{ display: 'flex', gap: 10 }}>
+              <button onClick={() => { setLogWeight(false); setWeightInput(''); }} style={{ flex: 1, padding: 14, backgroundColor: 'white', color: C.slate700, border: `1.5px solid ${C.slate200}`, borderRadius: 10, cursor: 'pointer', fontWeight: 600, fontFamily: 'inherit', fontSize: 15 }}>إلغاء</button>
+              <button onClick={saveWeight} disabled={!weightInput || parseFloat(weightInput) <= 0} style={{ flex: 1, padding: 14, backgroundColor: C.navy, color: C.gold, border: 'none', borderRadius: 10, cursor: 'pointer', fontWeight: 700, fontFamily: 'inherit', fontSize: 15, opacity: (!weightInput || parseFloat(weightInput) <= 0) ? 0.4 : 1 }}>احفظ</button>
+            </div>
+          </div>
+        </Modal>
+      )}
+
+      {/* Bottom navigation (Mobile) */}
+      <nav style={{
+        position: 'fixed', bottom: 0, left: 0, right: 0,
+        backgroundColor: 'white', borderTop: `1px solid ${C.slate200}`,
+        display: 'flex', padding: '6px 4px 8px', zIndex: 20,
+        boxShadow: '0 -4px 12px rgba(0,0,0,0.06)'
+      }}>
+        {[
+          { id: 'dashboard', label: 'الداش بورد', icon: LayoutDashboard },
+          { id: 'browse', label: 'تصفح', icon: Search },
+          { id: 'log', label: 'اليوم', icon: Utensils, badge: meal.length },
+          { id: 'plan', label: 'تخطيط', icon: ClipboardList, badge: plan.length },
+          { id: 'history', label: 'السجل', icon: Calendar, badge: historyKeys.length },
+        ].map(t => {
+          const Icon = t.icon;
+          const active = tab === t.id;
+          return (
+            <button key={t.id} onClick={() => setTab(t.id)}
+              style={{
+                flex: 1, minWidth: 0, background: 'none', border: 'none', cursor: 'pointer',
+                padding: '6px 2px', display: 'flex', flexDirection: 'column',
+                alignItems: 'center', gap: 3, position: 'relative',
+                color: active ? C.gold : C.slate500, fontFamily: 'inherit'
+              }}>
+              <div style={{ position: 'relative', display: 'flex' }}>
+                <Icon size={22} strokeWidth={active ? 2.5 : 2} />
+                {t.badge > 0 && (
+                  <span style={{
+                    position: 'absolute', top: -4, right: -8,
+                    backgroundColor: C.gold, color: C.navy,
+                    fontSize: 9, fontWeight: 700,
+                    minWidth: 14, height: 14, borderRadius: 7, padding: '0 3px',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center'
+                  }}>{t.badge > 99 ? '99+' : t.badge}</span>
+                )}
+              </div>
+              <span style={{ fontSize: 10, fontWeight: active ? 700 : 500, whiteSpace: 'nowrap' }}>{t.label}</span>
+              {active && <div style={{ position: 'absolute', top: 0, width: 30, height: 2, backgroundColor: C.gold, borderRadius: 2 }} />}
+            </button>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
+
+// ============ Sub-components ============
+const qtyBtn = { padding: '14px 18px', backgroundColor: C.slate100, color: C.navy, border: 'none', borderRadius: 10, cursor: 'pointer', fontWeight: 700, fontSize: 15, fontFamily: 'inherit', minWidth: 60 };
+const modeBtn = (active) => ({ flex: 1, padding: '9px 12px', backgroundColor: active ? C.gold : 'transparent', color: active ? C.navy : C.slate500, border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 700, fontSize: 13, fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 });
+
+function MetricCard({ label, value, target, unit, precision, accent, yesterday }) {
+  const percentage = pct(value, target);
+  const over = target > 0 && value > target;
+  const diff = yesterday !== null ? value - yesterday : null;
+  return (
+    <div style={{ backgroundColor: 'rgba(255,255,255,0.06)', padding: '8px 4px', borderRadius: 8, border: `1px solid rgba(255,255,255,0.08)` }}>
+      <div style={{ fontSize: 9, color: 'rgba(255,255,255,0.7)', marginBottom: 2, textAlign: 'center', fontWeight: 600 }}>{label}</div>
+      <div style={{ textAlign: 'center', color: accent, fontWeight: 800, fontSize: 18, lineHeight: 1.1 }}>{fmt(value, precision)}</div>
+      <div style={{ textAlign: 'center', fontSize: 8, color: 'rgba(255,255,255,0.5)', marginBottom: 4 }}>/ {target}</div>
+      <div style={{ height: 3, backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 2, overflow: 'hidden' }}>
+        <div style={{ height: '100%', width: `${percentage}%`, backgroundColor: over ? '#EF4444' : accent, transition: 'width 0.3s' }} />
+      </div>
+      {diff !== null && Math.abs(diff) > 0.5 && (
+        <div style={{ marginTop: 3, textAlign: 'center', fontSize: 8, color: diff > 0 ? '#FCA5A5' : '#86EFAC', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1 }}>
+          {diff > 0 ? <TrendingUp size={8} /> : <TrendingDown size={8} />}
+          {Math.abs(diff).toFixed(0)}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Chip({ label, value, color }) {
+  return (
+    <div style={{ textAlign: 'center' }}>
+      <div style={{ fontSize: 8, color: C.slate500, marginBottom: 1 }}>{label}</div>
+      <div style={{ fontSize: 12, fontWeight: 700, color }}>{value}</div>
+    </div>
+  );
+}
+function MiniStat({ label, value, color }) {
+  return (
+    <div style={{ textAlign: 'center', backgroundColor: 'white', padding: '5px 3px', borderRadius: 6 }}>
+      <div style={{ fontSize: 9, color: C.slate500, marginBottom: 2 }}>{label}</div>
+      <div style={{ fontSize: 13, fontWeight: 700, color }}>{value}</div>
+    </div>
+  );
+}
+function MiniPill({ label, value, color }) {
+  return (
+    <div style={{ backgroundColor: 'white', border: `1px solid ${C.slate200}`, padding: '3px 8px', borderRadius: 10, fontSize: 10, display: 'flex', gap: 4, alignItems: 'center' }}>
+      <span style={{ color: C.slate500 }}>{label}:</span>
+      <span style={{ color, fontWeight: 700 }}>{value}</span>
+    </div>
+  );
+}
+function TargetInput({ label, unit, value, onChange, color }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+      <div style={{ width: 5, height: 28, backgroundColor: color, borderRadius: 3 }} />
+      <label style={{ flex: 1, fontSize: 14, color: C.slate700, fontWeight: 600 }}>{label}</label>
+      <input type="number" value={value} onChange={e => onChange(Number(e.target.value) || 0)}
+        style={{ width: 90, padding: '7px 10px', fontSize: 14, textAlign: 'center', border: `1.5px solid ${C.slate200}`, borderRadius: 6, outline: 'none', fontFamily: 'inherit', fontWeight: 700, color: C.navy }} />
+      <span style={{ fontSize: 12, color: C.slate500, width: 35 }}>{unit}</span>
+    </div>
+  );
+}
+function Modal({ children, onClose }) {
+  return (
+    <div onClick={onClose} style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.6)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', zIndex: 50 }}>
+      <div onClick={e => e.stopPropagation()} style={{ backgroundColor: 'white', borderTopLeftRadius: 20, borderTopRightRadius: 20, width: '100%', maxWidth: 480, maxHeight: '92vh', overflowY: 'auto', boxShadow: '0 -8px 32px rgba(0,0,0,0.25)', animation: 'slideUp 0.25s ease-out' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 8, paddingBottom: 4 }}>
+          <div style={{ width: 40, height: 4, backgroundColor: C.slate300, borderRadius: 2 }} />
+        </div>
+        {children}
+      </div>
+      <style>{`
+        @keyframes slideUp {
+          from { transform: translateY(100%); }
+          to { transform: translateY(0); }
+        }
+      `}</style>
+    </div>
+  );
+}
+function EmptyState({ icon: Icon, title, subtitle }) {
+  return (
+    <div style={{ textAlign: 'center', padding: 50, color: C.slate500 }}>
+      <Icon size={44} style={{ color: C.slate200, marginBottom: 10 }} />
+      <div style={{ fontSize: 15, marginBottom: 6 }}>{title}</div>
+      <div style={{ fontSize: 12 }}>{subtitle}</div>
+    </div>
+  );
+}
+function ActionBar({ children }) {
+  return <div style={{ display: 'flex', gap: 6, marginBottom: 12, flexWrap: 'wrap' }}>{children}</div>;
+}
+function ActionBtn({ onClick, color, textColor, border, borderColor, icon: Icon, children }) {
+  return (
+    <button onClick={onClick}
+      style={{ padding: '7px 12px', backgroundColor: color, color: textColor, border: border ? `1.5px solid ${borderColor || textColor}` : 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 600, fontFamily: 'inherit', fontSize: 12, display: 'flex', alignItems: 'center', gap: 5 }}>
+      {Icon && <Icon size={14} />} {children}
+    </button>
+  );
+}
+function ItemList({ items, onRemove }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+      {items.map(m => {
+        const p = (m.protein * m.qty) / 100;
+        const c = (m.carbs * m.qty) / 100;
+        const f = (m.fats * m.qty) / 100;
+        const cal = (m.cal * m.qty) / 100;
+        return (
+          <div key={m.logId} style={{ backgroundColor: 'white', border: `1px solid ${C.slate200}`, borderRadius: 10, padding: 10, display: 'flex', gap: 10, alignItems: 'center' }}>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontWeight: 700, color: C.navy, marginBottom: 3, fontSize: 13 }}>{m.name}</div>
+              <div style={{ fontSize: 11, color: C.slate500, marginBottom: 5 }}>{m.qty} جم</div>
+              <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', fontSize: 10 }}>
+                <span style={{ backgroundColor: C.goldPale, color: C.navyDark, padding: '2px 7px', borderRadius: 10, fontWeight: 600 }}>{fmt(cal, 0)} سعرة</span>
+                <span style={{ backgroundColor: '#DBEAFE', color: '#1E40AF', padding: '2px 7px', borderRadius: 10, fontWeight: 600 }}>{fmt(p, 1)} بروتين</span>
+                <span style={{ backgroundColor: '#FEF3C7', color: '#92400E', padding: '2px 7px', borderRadius: 10, fontWeight: 600 }}>{fmt(c, 1)} كارب</span>
+                <span style={{ backgroundColor: '#FEE2E2', color: '#991B1B', padding: '2px 7px', borderRadius: 10, fontWeight: 600 }}>{fmt(f, 1)} دهون</span>
+              </div>
+            </div>
+            {onRemove && (
+              <button onClick={() => onRemove(m.logId)} style={{ padding: 7, backgroundColor: C.redSoft, color: C.red, border: 'none', borderRadius: 8, cursor: 'pointer', display: 'flex' }}><Trash2 size={14} /></button>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+function CompareCard({ todayTotals, yesterdayTotals, yesterdayKey }) {
+  const cmp = (t, y) => {
+    const diff = t - y;
+    if (Math.abs(diff) < 1) return { sign: '=', color: C.slate500 };
+    return diff > 0 ? { sign: `+${fmt(diff, 0)}`, color: C.red } : { sign: `${fmt(diff, 0)}`, color: C.green };
+  };
+  const calCmp = cmp(todayTotals.cal, yesterdayTotals.cal);
+  const pCmp = cmp(todayTotals.protein, yesterdayTotals.protein);
+  const cCmp = cmp(todayTotals.carbs, yesterdayTotals.carbs);
+  const fCmp = cmp(todayTotals.fats, yesterdayTotals.fats);
+  return (
+    <div style={{ backgroundColor: 'white', border: `1px solid ${C.slate200}`, borderRadius: 10, padding: 12, marginBottom: 12 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+        <TrendingUp size={16} style={{ color: C.gold }} />
+        <div style={{ fontSize: 13, fontWeight: 700, color: C.navy }}>مقارنة اليوم بأمس</div>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8, fontSize: 11 }}>
+        {[
+          { label: 'سعرات', t: todayTotals.cal, y: yesterdayTotals.cal, c: calCmp },
+          { label: 'بروتين', t: todayTotals.protein, y: yesterdayTotals.protein, c: pCmp },
+          { label: 'كارب', t: todayTotals.carbs, y: yesterdayTotals.carbs, c: cCmp },
+          { label: 'دهون', t: todayTotals.fats, y: yesterdayTotals.fats, c: fCmp },
+        ].map(item => (
+          <div key={item.label} style={{ textAlign: 'center' }}>
+            <div style={{ color: C.slate500, marginBottom: 2 }}>{item.label}</div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, fontSize: 10 }}>
+              <span style={{ color: C.slate700 }}>{fmt(item.y, 0)}</span>
+              <span style={{ color: C.slate500 }}>→</span>
+              <span style={{ color: C.navy, fontWeight: 700 }}>{fmt(item.t, 0)}</span>
+            </div>
+            <div style={{ color: item.c.color, fontWeight: 700, marginTop: 2 }}>{item.c.sign}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+function PlanSummary({ totals, targets, currentTotals }) {
+  const combined = {
+    cal: totals.cal + currentTotals.cal,
+    protein: totals.protein + currentTotals.protein,
+    carbs: totals.carbs + currentTotals.carbs,
+    fats: totals.fats + currentTotals.fats,
+  };
+  const over = combined.cal > targets.cal;
+  return (
+    <div style={{ backgroundColor: over ? C.redSoft : C.greenSoft, border: `1.5px solid ${over ? C.red : C.green}`, borderRadius: 10, padding: 12, marginBottom: 12 }}>
+      <div style={{ fontSize: 12, color: over ? C.red : C.green, fontWeight: 700, marginBottom: 8, textAlign: 'center' }}>
+        {over ? '⚠️ التخطيط + سجل اليوم هيتجاوز الهدف' : '✅ التخطيط + سجل اليوم في حدود الهدف'}
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, fontSize: 11 }}>
+        {[
+          { label: 'سعرات', v: combined.cal, t: targets.cal },
+          { label: 'بروتين', v: combined.protein, t: targets.protein },
+          { label: 'كارب', v: combined.carbs, t: targets.carbs },
+          { label: 'دهون', v: combined.fats, t: targets.fats },
+        ].map(x => (
+          <div key={x.label} style={{ backgroundColor: 'white', borderRadius: 6, padding: '6px 4px', textAlign: 'center' }}>
+            <div style={{ color: C.slate500, fontSize: 10 }}>{x.label}</div>
+            <div style={{ color: C.navy, fontWeight: 800, fontSize: 14 }}>{fmt(x.v, 0)}</div>
+            <div style={{ color: C.slate500, fontSize: 9 }}>/ {x.t}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+function HistoryDayView({ dateKey, items, targets, onBack, onDelete, onExportPDF, onExportExcel }) {
+  const totals = calcTotals(items);
+  return (
+    <>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+        <button onClick={onBack} style={{ padding: 7, backgroundColor: 'white', border: `1.5px solid ${C.slate200}`, borderRadius: 8, cursor: 'pointer', display: 'flex', color: C.slate700 }}>
+          <ArrowLeft size={16} style={{ transform: 'scaleX(-1)' }} />
+        </button>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontWeight: 700, color: C.navy, fontSize: 15 }}>{formatDateAr(dateKey)}</div>
+          <div style={{ fontSize: 11, color: C.slate500 }}>{items.length} صنف</div>
+        </div>
+      </div>
+
+      <div style={{ backgroundColor: C.navy, borderRadius: 10, padding: 12, marginBottom: 12 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+          {[
+            { label: 'سعرات', v: totals.cal, t: targets.cal, color: C.gold },
+            { label: 'بروتين', v: totals.protein, t: targets.protein, color: '#60A5FA' },
+            { label: 'كارب', v: totals.carbs, t: targets.carbs, color: '#FBBF24' },
+            { label: 'دهون', v: totals.fats, t: targets.fats, color: '#F87171' },
+          ].map(x => (
+            <div key={x.label} style={{ textAlign: 'center', color: 'white' }}>
+              <div style={{ fontSize: 10, opacity: 0.7 }}>{x.label}</div>
+              <div style={{ color: x.color, fontWeight: 800, fontSize: 18 }}>{fmt(x.v, 0)}</div>
+              <div style={{ fontSize: 9, opacity: 0.6 }}>/ {x.t} ({fmt(pct(x.v, x.t), 0)}%)</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <ActionBar>
+        <ActionBtn onClick={onExportPDF} color="white" textColor={C.navy} border icon={FileText}>PDF</ActionBtn>
+        <ActionBtn onClick={onExportExcel} color="white" textColor={C.green} border borderColor={C.green} icon={FileSpreadsheet}>Excel</ActionBtn>
+        <ActionBtn onClick={onDelete} color="white" textColor={C.red} border borderColor={C.red} icon={Trash2}>مسح</ActionBtn>
+      </ActionBar>
+
+      <ItemList items={items} />
+    </>
+  );
+}
+
+// ============ Dashboard ============
+function DashboardView({ weights, history, meal, targets, historyKeys, compareDate, onSelectCompare, onOpenLogWeight, onDeleteWeight }) {
+  const todayKey = getDateKey();
+  const yesterdayKey = getDateKey(-1);
+  const weekAgoKey = getDateKey(-7);
+  const monthAgoKey = getDateKey(-30);
+
+  // Find nearest weight (walks back up to 30 days)
+  const nearestWeight = (key) => {
+    if (weights[key]) return { date: key, value: weights[key] };
+    const base = new Date(key + 'T00:00:00');
+    for (let i = 1; i <= 30; i++) {
+      const d = new Date(base); d.setDate(d.getDate() - i);
+      const k = d.toISOString().split('T')[0];
+      if (weights[k]) return { date: k, value: weights[k] };
+    }
+    return null;
+  };
+
+  const currentW = nearestWeight(todayKey);
+  const yesterdayW = weights[yesterdayKey] ? { date: yesterdayKey, value: weights[yesterdayKey] } : null;
+  const weekAgoW = nearestWeight(weekAgoKey);
+  const monthAgoW = nearestWeight(monthAgoKey);
+  const startWeight = useMemo(() => {
+    const keys = Object.keys(weights).sort();
+    return keys.length > 0 ? { date: keys[0], value: weights[keys[0]] } : null;
+  }, [weights]);
+
+  // Chart data — last 30 logged points, sorted ascending
+  const chartData = useMemo(() => {
+    return Object.keys(weights)
+      .sort()
+      .slice(-30)
+      .map(k => ({
+        date: k,
+        display: new Date(k + 'T00:00:00').toLocaleDateString('ar-EG', { month: 'short', day: 'numeric' }),
+        weight: weights[k]
+      }));
+  }, [weights]);
+
+  // Today totals
+  const todayTotals = useMemo(() => calcTotals(meal), [meal]);
+
+  // Comparison target items
+  const compareItems = compareDate ? (history[compareDate] || []) : [];
+  const compareTotals = useMemo(() => calcTotals(compareItems), [compareItems]);
+  const compareWeight = compareDate ? nearestWeight(compareDate) : null;
+
+  // Item-level comparison
+  const itemComparison = useMemo(() => {
+    if (!compareDate) return [];
+    const group = (items) => {
+      const m = {};
+      items.forEach(it => {
+        if (!m[it.name]) m[it.name] = { ...it, qty: 0 };
+        m[it.name].qty += it.qty;
+      });
+      return m;
+    };
+    const gA = group(compareItems); // selected date
+    const gB = group(meal);         // today
+    const names = new Set([...Object.keys(gA), ...Object.keys(gB)]);
+    return Array.from(names).map(name => {
+      const a = gA[name]; const b = gB[name];
+      const src = a || b;
+      const qtyA = a?.qty || 0;
+      const qtyB = b?.qty || 0;
+      return {
+        name, category: src.category,
+        qtyA, qtyB,
+        calA: (src.cal * qtyA) / 100, calB: (src.cal * qtyB) / 100,
+        pA: (src.protein * qtyA) / 100, pB: (src.protein * qtyB) / 100,
+        both: !!a && !!b,
+        onlyOld: !!a && !b,
+        onlyNew: !a && !!b,
+      };
+    }).sort((x, y) => {
+      if (x.both && !y.both) return -1;
+      if (y.both && !x.both) return 1;
+      return y.calB + y.calA - x.calB - x.calA;
+    });
+  }, [compareItems, meal, compareDate]);
+
+  return (
+    <>
+      {/* Weight tracking card */}
+      <WeightCard current={currentW} yesterday={yesterdayW} weekAgo={weekAgoW} monthAgo={monthAgoW} start={startWeight} target={targets.weight} onLog={onOpenLogWeight} />
+
+      {/* Weight chart */}
+      {chartData.length >= 2 && (
+        <WeightChart data={chartData} target={targets.weight} />
+      )}
+
+      {/* Quick weekly stats */}
+      {historyKeys.length > 0 && (
+        <QuickStats history={history} historyKeys={historyKeys} targets={targets} />
+      )}
+
+      {/* Comparison section */}
+      <div style={{ backgroundColor: 'white', border: `1px solid ${C.slate200}`, borderRadius: 12, padding: 14, marginTop: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+          <ArrowRightLeft size={18} style={{ color: C.gold }} />
+          <h3 style={{ margin: 0, fontSize: 15, color: C.navy, fontWeight: 700 }}>مقارنة يوم فات باليوم</h3>
+        </div>
+        <div style={{ fontSize: 12, color: C.slate700, marginBottom: 10 }}>اختار تاريخ من السجل عشان تقارنه بسجل النهارده:</div>
+
+        {historyKeys.length === 0 ? (
+          <div style={{ padding: 20, textAlign: 'center', color: C.slate500, fontSize: 13, backgroundColor: C.slate50, borderRadius: 8 }}>
+            لسه مفيش سجل تاريخي للمقارنة. لما تخلص أيام، هتبان هنا.
+          </div>
+        ) : (
+          <>
+            <select value={compareDate || ''} onChange={e => onSelectCompare(e.target.value || null)}
+              style={{ width: '100%', padding: '9px 12px', fontSize: 13, border: `1.5px solid ${C.slate200}`, borderRadius: 8, backgroundColor: 'white', outline: 'none', fontFamily: 'inherit', marginBottom: 12 }}>
+              <option value="">— اختار تاريخ للمقارنة —</option>
+              {historyKeys.map(k => (
+                <option key={k} value={k}>{formatDateAr(k)}</option>
+              ))}
+            </select>
+
+            {compareDate && (
+              <ComparisonView
+                oldKey={compareDate}
+                oldWeight={compareWeight}
+                oldTotals={compareTotals}
+                oldCount={compareItems.length}
+                newWeight={currentW}
+                newTotals={todayTotals}
+                newCount={meal.length}
+                itemComparison={itemComparison}
+              />
+            )}
+          </>
+        )}
+      </div>
+    </>
+  );
+}
+
+function WeightCard({ current, yesterday, weekAgo, monthAgo, start, target, onLog }) {
+  const chg = (from) => {
+    if (!current || !from) return null;
+    const d = current.value - from.value;
+    return { diff: d, gained: d > 0, same: Math.abs(d) < 0.1 };
+  };
+  const dY = chg(yesterday);
+  const dW = chg(weekAgo);
+  const dM = chg(monthAgo);
+  const dS = chg(start);
+  const toTarget = current && target ? current.value - target : null;
+
+  return (
+    <div style={{ backgroundColor: C.navy, borderRadius: 12, padding: 16, marginBottom: 12, color: 'white', position: 'relative', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', top: 0, right: 0, width: 100, height: 100, background: `radial-gradient(circle, ${C.gold}22, transparent 70%)` }} />
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10, position: 'relative' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <Scale size={20} style={{ color: C.gold }} />
+          <h3 style={{ margin: 0, fontSize: 15, color: C.gold, fontWeight: 700 }}>الوزن</h3>
+        </div>
+        <button onClick={onLog} style={{ padding: '6px 12px', backgroundColor: C.gold, color: C.navy, border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 700, fontSize: 12, fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: 5 }}>
+          <Pencil size={13} /> تسجيل
+        </button>
+      </div>
+
+      {current ? (
+        <>
+          <div style={{ textAlign: 'center', marginBottom: 14, position: 'relative' }}>
+            <div style={{ fontSize: 42, fontWeight: 800, color: C.gold, lineHeight: 1 }}>{current.value.toFixed(1)}</div>
+            <div style={{ fontSize: 12, opacity: 0.7, marginTop: 4 }}>كجم · {formatDateAr(current.date)}</div>
+            {toTarget !== null && (
+              <div style={{ fontSize: 11, marginTop: 6, color: toTarget > 0 ? '#FCA5A5' : '#86EFAC' }}>
+                {toTarget > 0 ? `📉 محتاج تنزل ${toTarget.toFixed(1)} كجم للهدف` : `🎯 أنت تحت الهدف بـ ${Math.abs(toTarget).toFixed(1)} كجم`}
+              </div>
+            )}
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, position: 'relative' }}>
+            <WeightDiffPill label="أمس" data={dY} />
+            <WeightDiffPill label="أسبوع" data={dW} />
+            <WeightDiffPill label="شهر" data={dM} />
+            <WeightDiffPill label="البداية" data={dS} />
+          </div>
+        </>
+      ) : (
+        <div style={{ textAlign: 'center', padding: '16px 0', position: 'relative' }}>
+          <div style={{ fontSize: 14, opacity: 0.85, marginBottom: 10 }}>لسه ما سجلتش وزنك</div>
+          <button onClick={onLog} style={{ padding: '10px 20px', backgroundColor: C.gold, color: C.navy, border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 700, fontSize: 13, fontFamily: 'inherit' }}>
+            سجل وزنك دلوقتي
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function WeightDiffPill({ label, data }) {
+  if (!data) return (
+    <div style={{ textAlign: 'center', padding: '6px 4px', backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 8 }}>
+      <div style={{ fontSize: 10, opacity: 0.65 }}>{label}</div>
+      <div style={{ fontSize: 12, opacity: 0.5, marginTop: 3 }}>—</div>
+    </div>
+  );
+  const color = data.same ? '#FCD34D' : (data.gained ? '#FCA5A5' : '#86EFAC');
+  const sign = data.same ? '=' : (data.gained ? '+' : '');
+  return (
+    <div style={{ textAlign: 'center', padding: '6px 4px', backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 8 }}>
+      <div style={{ fontSize: 10, opacity: 0.65 }}>{label}</div>
+      <div style={{ fontSize: 13, fontWeight: 700, color, marginTop: 3, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2 }}>
+        {data.same ? <Minus size={11} /> : (data.gained ? <TrendingUp size={11} /> : <TrendingDown size={11} />)}
+        {sign}{data.diff.toFixed(1)}
+      </div>
+    </div>
+  );
+}
+
+function WeightChart({ data, target }) {
+  const minW = Math.min(...data.map(d => d.weight), target || Infinity) - 1;
+  const maxW = Math.max(...data.map(d => d.weight), target || -Infinity) + 1;
+  return (
+    <div style={{ backgroundColor: 'white', border: `1px solid ${C.slate200}`, borderRadius: 12, padding: 14, marginBottom: 12 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+        <TrendingUp size={16} style={{ color: C.gold }} />
+        <h3 style={{ margin: 0, fontSize: 14, color: C.navy, fontWeight: 700 }}>خط الوزن ({data.length} تسجيل)</h3>
+      </div>
+      <div style={{ width: '100%', height: 220 }}>
+        <ResponsiveContainer>
+          <LineChart data={data} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke={C.slate200} />
+            <XAxis dataKey="display" tick={{ fontSize: 10, fill: C.slate500 }} />
+            <YAxis domain={[Math.floor(minW), Math.ceil(maxW)]} tick={{ fontSize: 10, fill: C.slate500 }} width={35} />
+            <Tooltip
+              contentStyle={{ backgroundColor: C.navy, border: 'none', borderRadius: 8, color: 'white', fontFamily: 'inherit' }}
+              labelStyle={{ color: C.gold, fontWeight: 700 }}
+              formatter={(v) => [`${v} كجم`, 'الوزن']}
+            />
+            {target && <ReferenceLine y={target} stroke={C.green} strokeDasharray="5 5" label={{ value: `الهدف ${target}`, fill: C.green, fontSize: 10, position: 'right' }} />}
+            <Line type="monotone" dataKey="weight" stroke={C.gold} strokeWidth={3} dot={{ fill: C.navy, r: 4 }} activeDot={{ r: 6, fill: C.gold }} />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  );
+}
+
+function QuickStats({ history, historyKeys, targets }) {
+  const last7 = historyKeys.slice(0, 7);
+  const avgs = last7.length > 0 ? last7.reduce((a, k) => {
+    const t = calcTotals(history[k]);
+    return { cal: a.cal + t.cal, protein: a.protein + t.protein, count: a.count + 1 };
+  }, { cal: 0, protein: 0, count: 0 }) : null;
+  if (!avgs || avgs.count === 0) return null;
+  return (
+    <div style={{ backgroundColor: 'white', border: `1px solid ${C.slate200}`, borderRadius: 12, padding: 14, marginBottom: 12 }}>
+      <div style={{ fontSize: 13, color: C.slate700, fontWeight: 600, marginBottom: 10 }}>متوسط آخر {avgs.count} أيام</div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+        <div style={{ backgroundColor: C.goldPale, padding: 10, borderRadius: 8, textAlign: 'center' }}>
+          <div style={{ fontSize: 11, color: C.slate500 }}>متوسط السعرات</div>
+          <div style={{ fontSize: 20, fontWeight: 800, color: C.navy }}>{fmt(avgs.cal / avgs.count, 0)}</div>
+          <div style={{ fontSize: 10, color: C.slate500 }}>الهدف: {targets.cal}</div>
+        </div>
+        <div style={{ backgroundColor: '#DBEAFE', padding: 10, borderRadius: 8, textAlign: 'center' }}>
+          <div style={{ fontSize: 11, color: C.slate500 }}>متوسط البروتين</div>
+          <div style={{ fontSize: 20, fontWeight: 800, color: C.navy }}>{fmt(avgs.protein / avgs.count, 0)}</div>
+          <div style={{ fontSize: 10, color: C.slate500 }}>الهدف: {targets.protein}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ComparisonView({ oldKey, oldWeight, oldTotals, oldCount, newWeight, newTotals, newCount, itemComparison }) {
+  const wDiff = (oldWeight && newWeight) ? newWeight.value - oldWeight.value : null;
+  const totalCommon = itemComparison.filter(i => i.both).length;
+  const totalOnlyOld = itemComparison.filter(i => i.onlyOld).length;
+  const totalOnlyNew = itemComparison.filter(i => i.onlyNew).length;
+
+  return (
+    <div style={{ marginTop: 8 }}>
+      {/* Headline metrics */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 12 }}>
+        <div style={{ backgroundColor: C.slate50, padding: 10, borderRadius: 8, textAlign: 'center' }}>
+          <div style={{ fontSize: 10, color: C.slate500, marginBottom: 3 }}>{formatDateAr(oldKey)}</div>
+          <div style={{ fontSize: 11, color: C.slate700 }}>{oldCount} صنف</div>
+        </div>
+        <div style={{ backgroundColor: C.goldPale, padding: 10, borderRadius: 8, textAlign: 'center' }}>
+          <div style={{ fontSize: 10, color: C.slate500, marginBottom: 3 }}>النهارده · {formatDateAr(getDateKey())}</div>
+          <div style={{ fontSize: 11, color: C.slate700 }}>{newCount} صنف</div>
+        </div>
+      </div>
+
+      {/* Weight comparison */}
+      {(oldWeight || newWeight) && (
+        <CompareRow
+          label="الوزن"
+          icon={Scale}
+          oldVal={oldWeight ? `${oldWeight.value.toFixed(1)} كجم` : '—'}
+          newVal={newWeight ? `${newWeight.value.toFixed(1)} كجم` : '—'}
+          diff={wDiff}
+          diffText={wDiff !== null ? `${wDiff > 0 ? '+' : ''}${wDiff.toFixed(1)} كجم` : null}
+          diffIsGood={wDiff !== null ? wDiff < 0 : null}
+          highlight
+        />
+      )}
+
+      {/* Nutrition comparison */}
+      <CompareRow label="السعرات" oldVal={fmt(oldTotals.cal, 0)} newVal={fmt(newTotals.cal, 0)}
+        diff={newTotals.cal - oldTotals.cal}
+        diffText={`${newTotals.cal - oldTotals.cal > 0 ? '+' : ''}${fmt(newTotals.cal - oldTotals.cal, 0)}`}
+        diffIsGood={newTotals.cal - oldTotals.cal < 0} />
+      <CompareRow label="البروتين" oldVal={`${fmt(oldTotals.protein, 1)} جم`} newVal={`${fmt(newTotals.protein, 1)} جم`}
+        diff={newTotals.protein - oldTotals.protein}
+        diffText={`${newTotals.protein - oldTotals.protein > 0 ? '+' : ''}${fmt(newTotals.protein - oldTotals.protein, 1)}`}
+        diffIsGood={newTotals.protein - oldTotals.protein > 0} />
+      <CompareRow label="الكارب" oldVal={`${fmt(oldTotals.carbs, 1)} جم`} newVal={`${fmt(newTotals.carbs, 1)} جم`}
+        diff={newTotals.carbs - oldTotals.carbs}
+        diffText={`${newTotals.carbs - oldTotals.carbs > 0 ? '+' : ''}${fmt(newTotals.carbs - oldTotals.carbs, 1)}`}
+        diffIsGood={newTotals.carbs - oldTotals.carbs < 0} />
+      <CompareRow label="الدهون" oldVal={`${fmt(oldTotals.fats, 1)} جم`} newVal={`${fmt(newTotals.fats, 1)} جم`}
+        diff={newTotals.fats - oldTotals.fats}
+        diffText={`${newTotals.fats - oldTotals.fats > 0 ? '+' : ''}${fmt(newTotals.fats - oldTotals.fats, 1)}`}
+        diffIsGood={newTotals.fats - oldTotals.fats < 0} />
+
+      {/* Item level detailed comparison */}
+      {itemComparison.length > 0 && (
+        <>
+          <div style={{ marginTop: 16, marginBottom: 8, display: 'flex', gap: 8, flexWrap: 'wrap', fontSize: 11 }}>
+            <span style={{ backgroundColor: C.slate100, color: C.slate700, padding: '3px 8px', borderRadius: 10 }}>مشترك: {totalCommon}</span>
+            <span style={{ backgroundColor: C.redSoft, color: C.red, padding: '3px 8px', borderRadius: 10 }}>في اليوم القديم فقط: {totalOnlyOld}</span>
+            <span style={{ backgroundColor: C.greenSoft, color: C.green, padding: '3px 8px', borderRadius: 10 }}>في اليوم الحالي فقط: {totalOnlyNew}</span>
+          </div>
+
+          <div style={{ fontSize: 12, color: C.slate700, fontWeight: 600, marginBottom: 6, marginTop: 12 }}>مقارنة الأصناف واحد واحد:</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {itemComparison.map((it, i) => {
+              const qtyDiff = it.qtyB - it.qtyA;
+              const calDiff = it.calB - it.calA;
+              let bg = 'white', badge = null;
+              if (it.onlyOld) { bg = '#FEF2F2'; badge = { text: 'اتشال', color: C.red }; }
+              else if (it.onlyNew) { bg = '#F0FDF4'; badge = { text: 'جديد', color: C.green }; }
+              return (
+                <div key={i} style={{ backgroundColor: bg, border: `1px solid ${C.slate200}`, borderRadius: 8, padding: 10 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                    <div style={{ fontWeight: 700, fontSize: 12, color: C.navy }}>{it.name}</div>
+                    {badge && <span style={{ fontSize: 9, backgroundColor: badge.color, color: 'white', padding: '2px 6px', borderRadius: 8, fontWeight: 700 }}>{badge.text}</span>}
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 6, fontSize: 10, alignItems: 'center' }}>
+                    <div style={{ textAlign: 'center', color: it.onlyNew ? C.slate300 : C.slate700 }}>
+                      <div style={{ fontSize: 9, color: C.slate500 }}>القديم</div>
+                      <div style={{ fontWeight: 700 }}>{it.qtyA > 0 ? `${it.qtyA} جم` : '—'}</div>
+                      <div style={{ fontSize: 9, color: C.slate500 }}>{it.qtyA > 0 ? `${fmt(it.calA, 0)} سعرة` : ''}</div>
+                    </div>
+                    <div style={{ color: C.slate500 }}>←</div>
+                    <div style={{ textAlign: 'center', color: it.onlyOld ? C.slate300 : C.slate700 }}>
+                      <div style={{ fontSize: 9, color: C.slate500 }}>اليوم</div>
+                      <div style={{ fontWeight: 700 }}>{it.qtyB > 0 ? `${it.qtyB} جم` : '—'}</div>
+                      <div style={{ fontSize: 9, color: C.slate500 }}>{it.qtyB > 0 ? `${fmt(it.calB, 0)} سعرة` : ''}</div>
+                    </div>
+                  </div>
+                  {it.both && Math.abs(qtyDiff) > 0 && (
+                    <div style={{ marginTop: 6, padding: '4px 8px', backgroundColor: qtyDiff > 0 ? '#FEE2E2' : '#DCFCE7', borderRadius: 6, fontSize: 10, textAlign: 'center', color: qtyDiff > 0 ? C.red : C.green, fontWeight: 700 }}>
+                      الفرق: {qtyDiff > 0 ? '+' : ''}{qtyDiff} جم ({calDiff > 0 ? '+' : ''}{fmt(calDiff, 0)} سعرة)
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function CompareRow({ label, icon: Icon, oldVal, newVal, diff, diffText, diffIsGood, highlight }) {
+  const color = diff === null || diff === undefined ? C.slate500 : (Math.abs(diff) < 0.1 ? C.slate500 : (diffIsGood ? C.green : C.red));
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr 0.9fr', gap: 8, alignItems: 'center', padding: '8px 10px', backgroundColor: highlight ? C.goldPale : (label === 'السعرات' || label === 'البروتين' || label === 'الكارب' || label === 'الدهون' ? 'white' : C.slate50), borderRadius: 8, marginBottom: 4, border: `1px solid ${C.slate200}` }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: C.slate700, fontWeight: 600 }}>
+        {Icon && <Icon size={14} style={{ color: C.gold }} />}
+        {label}
+      </div>
+      <div style={{ textAlign: 'center', fontSize: 13, fontWeight: 700, color: C.slate700 }}>{oldVal}</div>
+      <div style={{ textAlign: 'center', fontSize: 13, fontWeight: 700, color: C.navy }}>{newVal}</div>
+      <div style={{ textAlign: 'center', fontSize: 12, fontWeight: 700, color }}>
+        {diffText || '—'}
+      </div>
+    </div>
+  );
+}
+
+
+    // Hide loading + render
+    const loadingEl = document.getElementById('loading');
+    if (loadingEl) loadingEl.style.display = 'none';
+    createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
